@@ -1,0 +1,911 @@
+/* ==========================================================================
+   www.eletricistasantos.com — style.css
+   Etapa 1 do novo site estático (2026-12-06)
+   --------------------------------------------------------------------------
+   Base visual: visita às 3 páginas do site original (Google Sites):
+     • Serviço:      https://www.eletricistasantos.com/realizamos/eletricista
+     • Institucional: https://www.eletricistasantos.com/sobre
+     • Blog:         https://www.eletricistasantos.com/blog/chuveiros/como-limpar-chuveiro-lorenzetti
+   Cores com ★ foram amostradas no navegador; as demais são estimativas
+   visuais das capturas (o CSS do Google Sites não era inspecionável).
+   Nenhuma página foi construída nesta etapa — só este CSS.
+   --------------------------------------------------------------------------
+   Decisões tomadas aqui (a confirmar pelo Milton nas páginas):
+     1. Coluna de texto normalizada em 880px. No original, serviço/sobre
+        usam ~760–900px e o blog ~1.250px — inconsistência real, unificada.
+        Seções largas (grade de serviços, depoimentos, rodapé) usam 1.136px.
+     2. Títulos em serifada (Playfair Display, fallback Georgia) em todas
+        as páginas. No original, os H2 parecem serifados no serviço/blog e
+        sem serifa no Sobre — inconsistência unificada para a serifada.
+     3. Hero de foto (Sobre) ganha véu escuro: no original o título branco
+        sobre o céu claro da foto da orla fica quase ilegível enquanto a
+        foto carrega. O véu corrige isso sem trocar a foto.
+     4. Fontes: Playfair Display + Lato, as mesmas do site instaladortv.com,
+        para manter uma identidade única nos dois sites do Milton.
+     5. FAQ continua em formato simples (pergunta em negrito + resposta),
+        sem sanfona/accordion — é o formato do original nas 3 páginas.
+   ========================================================================== */
+
+/* Fontes auto-hospedadas (IM-11, 2026-12-08): Lato 400/700 e Playfair Display 400/500/700, latin + latin-ext */
+@font-face {
+  font-family: 'Lato';
+  font-style: normal;
+  font-weight: 400;
+  font-display: swap;
+  src: url(../fonts/lato-400-latin.woff2) format('woff2');
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}
+
+@font-face {
+  font-family: 'Lato';
+  font-style: normal;
+  font-weight: 400;
+  font-display: swap;
+  src: url(../fonts/lato-400-latin-ext.woff2) format('woff2');
+  unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C4, U+2113, U+2C60-2C7F, U+A720-A7FF;
+}
+
+@font-face {
+  font-family: 'Lato';
+  font-style: normal;
+  font-weight: 700;
+  font-display: swap;
+  src: url(../fonts/lato-700-latin.woff2) format('woff2');
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}
+
+@font-face {
+  font-family: 'Lato';
+  font-style: normal;
+  font-weight: 700;
+  font-display: swap;
+  src: url(../fonts/lato-700-latin-ext.woff2) format('woff2');
+  unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C4, U+2113, U+2C60-2C7F, U+A720-A7FF;
+}
+
+@font-face {
+  font-family: 'Playfair Display';
+  font-style: normal;
+  font-weight: 400;
+  font-display: swap;
+  src: url(../fonts/playfair-display-400-latin.woff2) format('woff2');
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}
+
+@font-face {
+  font-family: 'Playfair Display';
+  font-style: normal;
+  font-weight: 400;
+  font-display: swap;
+  src: url(../fonts/playfair-display-400-latin-ext.woff2) format('woff2');
+  unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C4, U+2113, U+2C60-2C7F, U+A720-A7FF;
+}
+
+@font-face {
+  font-family: 'Playfair Display';
+  font-style: normal;
+  font-weight: 500;
+  font-display: swap;
+  src: url(../fonts/playfair-display-500-latin.woff2) format('woff2');
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}
+
+@font-face {
+  font-family: 'Playfair Display';
+  font-style: normal;
+  font-weight: 500;
+  font-display: swap;
+  src: url(../fonts/playfair-display-500-latin-ext.woff2) format('woff2');
+  unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C4, U+2113, U+2C60-2C7F, U+A720-A7FF;
+}
+
+@font-face {
+  font-family: 'Playfair Display';
+  font-style: normal;
+  font-weight: 700;
+  font-display: swap;
+  src: url(../fonts/playfair-display-700-latin.woff2) format('woff2');
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}
+
+@font-face {
+  font-family: 'Playfair Display';
+  font-style: normal;
+  font-weight: 700;
+  font-display: swap;
+  src: url(../fonts/playfair-display-700-latin-ext.woff2) format('woff2');
+  unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C4, U+2113, U+2C60-2C7F, U+A720-A7FF;
+}
+:root {
+  /* Paleta — azul é a cor do site; amarelo é o único acento de energia */
+  --azul: #1c4587;            /* ★ cabeçalho, hero e rodapé */
+  --azul-hero: #1a4284;       /* ★ hero da página de serviço */
+  --azul-faixa: #1e3a8a;      /* faixa escura "Como Contratar" (estimativa) */
+  --azul-faixa-escuro: #172554;
+  --branco: #ffffff;          /* ★ fundo das páginas */
+  --tinta: #202124;           /* texto do corpo (estimativa) */
+  --texto-suave: #444444;
+  --verde-whatsapp: #0f7a40;  /* ★ CTA do WhatsApp — escurecido p/ contraste ≥ 4,5:1 com texto branco (5,41:1) */
+  --verde-whatsapp-hover: #0d6e3f;  /* hover — 6,33:1 com texto branco */
+  --amarelo-estrela: #ffc107; /* ★ estrelas 4,8/5 */
+  --amarelo-logo: #f9ab00;    /* quadrado amarelo do "E" no rodapé */
+  --amarelo-compra: #ffe600;  /* botão "COMPRAR NO MERCADO LIVRE" */
+  --azul-link: #0000ee;       /* links no texto (original) */
+  --azul-link-hover: #0000aa;
+  --borda-clara: #e5e7eb;
+  --cinza-hover: #f1f5f9;     /* hover do submenu (K-10) */
+  --amarelo-hover: #f5d900;   /* hover do .btn-comprar (K-10) */
+  --fundo-calculadora: #f4f7fb; /* fundo do bloco .calculadora (IM-19/K-10) */
+  --cinza-zebra: #f8fafc;     /* linha zebra da tabela (K-10) */
+
+  /* Tipografia — tamanhos observados no original */
+  --fonte-titulo: 'Playfair Display', Georgia, 'Times New Roman', serif;
+  --fonte-texto: 'Lato', 'Roboto', Arial, sans-serif;
+  --corpo: 18px;
+  --altura-linha: 1.6;
+
+  /* Medidas */
+  --coluna-texto: 880px;
+  --coluna-larga: 1136px;
+  --espaco-secao: 72px;
+  --raio: 12px;
+}
+
+/* ------------------------------------------------------------------ Base */
+*,
+*::before,
+*::after { box-sizing: border-box; }
+
+html {
+  scroll-behavior: smooth;
+  font-size: var(--corpo);
+}
+
+body {
+  margin: 0;
+  font-family: var(--fonte-texto);
+  font-size: 1rem;
+  line-height: var(--altura-linha);
+  color: var(--tinta);
+  background-color: var(--branco);
+  -webkit-font-smoothing: antialiased;
+  overflow-x: hidden;
+}
+
+img {
+  max-width: 100%;
+  height: auto;
+  display: block;
+}
+
+a { color: var(--azul-link); }
+a:hover { color: var(--azul-link-hover); }
+
+p { margin: 0 0 1.1em; }
+
+strong { font-weight: 700; }
+
+/* Títulos: serifados, como no original (serviço e blog) */
+h1, h2, h3, h4 {
+  font-family: var(--fonte-titulo);
+  line-height: 1.25;
+  margin: 0 0 0.6em;
+  color: var(--tinta);
+}
+
+/* Títulos centralizados; texto do corpo à esquerda (fase 7, 2026-12-08) */
+h1, h2, h3 { text-align: center; }
+
+h1 { font-size: 2.22rem; font-weight: 400; }  /* ~40px */
+h2 { font-size: 1.67rem; font-weight: 700; }  /* ~30px */
+h3 { font-size: 1.22rem; font-weight: 700; }  /* ~22px */
+h4 { font-size: 1.1rem; font-weight: 700; }  /* ~20px (K-11) */
+
+/* Listas com marcador quadrado "■", como no original */
+ul.quadrado,
+.prose ul {
+  list-style: square;
+  padding-left: 1.4em;
+  margin: 0 0 1.1em;
+}
+ul.quadrado li,
+.prose ul li { margin-bottom: 0.55em; }
+ul.quadrado li::marker { color: var(--azul); }
+
+/* Skip-link (acessibilidade — o original do Google Sites já tem um) */
+.skip-link {
+  position: absolute;
+  left: -9999px;
+  top: 0;
+  background: var(--azul-faixa-escuro);
+  color: var(--branco);
+  padding: 10px 14px;
+  z-index: 400;
+  font-weight: 700;
+  text-decoration: none;
+}
+.skip-link:focus {
+  left: 8px;
+  top: 8px;
+  border-radius: 6px;
+}
+
+:focus-visible {
+  outline: 3px solid var(--azul);
+  outline-offset: 2px;
+}
+
+/* Contorno de foco branco sobre fundos escuros (decisão do Milton, 2026-12-08):
+   o azul #1c4587 é invisível sobre os fundos azuis (1,00:1 no header/rodapé,
+   1,04:1 no hero) e fraco sobre o verde do WhatsApp (1,72:1); o branco passa
+   em todos (9,33:1 no azul, 9,74:1 no hero, 5,41:1 no WhatsApp, 14,69:1 na
+   faixa escura). O skip-link aparece sobre o header fixo, por isso também
+   usa o branco. No resto do site o contorno continua azul. */
+.site-header :focus-visible,
+.hero :focus-visible,
+.site-footer :focus-visible,
+.btn-whatsapp:focus-visible,
+.skip-link:focus-visible {
+  outline-color: var(--branco);
+}
+
+/* ------------------------------------------------------- Larguras / ritmo */
+.wrap {
+  max-width: var(--coluna-larga);
+  margin: 0 auto;
+  padding: 0 24px;
+}
+
+/* Coluna de texto: 880px em todas as páginas (ver decisão 1) */
+.prose {
+  max-width: var(--coluna-texto);
+  margin: 0 auto;
+  padding: 0 24px;
+}
+
+.section { padding: var(--espaco-secao) 0; }
+.section + .section { padding-top: 0; }
+
+/* Páginas de serviço: títulos centralizados, texto à esquerda (fase 7) */
+.page-servico .prose { text-align: left; }
+
+/* Institucional: texto à esquerda (fase 7; títulos centralizados pela regra global) */
+.page-institucional .prose { text-align: left; }
+
+/* Blog: texto à esquerda (fase 7; títulos centralizados pela regra global) */
+.page-artigo .prose { text-align: left; }
+
+/* ---------------------------------------------------------------- Cabeçalho */
+.site-header {
+  position: sticky;
+  top: 0;
+  z-index: 100;
+  background-color: var(--azul);
+  color: var(--branco);
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.18);
+}
+
+.header-inner {
+  max-width: var(--coluna-larga);
+  margin: 0 auto;
+  padding: 14px 24px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+}
+
+.brand {
+  color: var(--branco);
+  font-family: var(--fonte-texto);
+  font-size: 1.05rem;
+  font-weight: 400;
+  text-decoration: none;
+  white-space: nowrap;
+}
+.brand:hover { color: var(--branco); text-decoration: underline; }
+
+.main-nav ul {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  flex-wrap: wrap;
+}
+
+.main-nav a {
+  color: var(--branco);
+  font-size: 0.95rem;
+  text-decoration: none;
+  padding: 8px 12px;
+  border-radius: 6px;
+  display: inline-block;
+}
+.main-nav a:hover,
+.main-nav a:focus-visible { background: rgba(255, 255, 255, 0.14); }
+
+/* Submenu "Serviços" — abre no hover/foco, sem JavaScript (K-17) */
+.main-nav .has-submenu { position: relative; }
+.main-nav .submenu {
+  display: none;
+  position: absolute;
+  top: 100%;
+  left: 0;
+  min-width: 240px;
+  background: var(--branco);
+  border-radius: 8px;
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.2);
+  padding: 8px;
+  list-style: none;
+}
+.main-nav .has-submenu:hover .submenu,
+.main-nav .has-submenu:focus-within .submenu { display: block; }
+.main-nav .submenu a {
+  color: var(--tinta);
+  display: block;
+  padding: 8px 12px;
+}
+.main-nav .submenu a:hover { background: var(--cinza-hover); }
+
+/* --------------------------------------------------------------------- Hero */
+/* Hero azul (página de serviço): faixa sólida, tudo centralizado, sem foto */
+.hero {
+  color: var(--branco);
+  text-align: center;
+  padding: 88px 24px;
+}
+.hero--azul { background-color: var(--azul-hero); }
+
+.hero h1 {
+  color: var(--branco);
+  font-size: 2.22rem;
+  margin-bottom: 0.4em;
+}
+.hero-subtitulo {
+  font-size: 1.1rem;
+  margin: 0 0 1.2em;
+}
+
+/* Hero de foto (Sobre): foto em tela cheia + véu escuro (ver decisão 3) */
+.hero--foto {
+  position: relative;
+  min-height: 88vh;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  background-color: var(--azul-faixa-escuro);
+  background-size: cover;
+  background-position: center;
+}
+.hero--foto::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(rgba(10, 25, 55, 0.55), rgba(10, 25, 55, 0.45));
+}
+.hero--foto > * { position: relative; z-index: 1; }
+.hero--foto .hero-subtitulo { font-weight: 700; }
+
+/* Seta "rolar para baixo" no hero de foto */
+.hero-rolar {
+  position: absolute;
+  bottom: 28px;
+  left: 50%;
+  transform: translateX(-50%);
+  z-index: 1;
+  width: 48px;
+  height: 48px;
+  border: 2px solid var(--branco);
+  border-radius: 50%;
+  color: var(--branco);
+  background: transparent;
+  font-size: 1.3rem;
+  cursor: pointer;
+  text-decoration: none;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+/* Selo de avaliação do hero: 5 estrelas douradas + nota + avaliações */
+.avaliacao { margin: 0 0 1.4em; }
+.avaliacao .estrelas {
+  color: var(--amarelo-estrela);
+  font-size: 1.4rem;
+  letter-spacing: 2px;
+}
+.avaliacao .nota {
+  font-weight: 700;
+  font-size: 1.05rem;
+  margin-left: 8px;
+}
+.avaliacao p {
+  font-weight: 700;
+  font-size: 0.9rem;
+  margin: 0.3em 0 0;
+}
+
+/* Retrato circular do Milton abaixo do hero (página de serviço) */
+.retrato-hero {
+  width: 400px;
+  max-width: 80vw;
+  margin: -40px auto 0;
+  border-radius: 50%;
+  overflow: hidden;
+}
+.retrato-hero img { width: 100%; aspect-ratio: 1; object-fit: cover; }
+
+/* ------------------------------------------------------------------- Botões */
+.btn {
+  display: inline-block;
+  font-family: var(--fonte-texto);
+  font-weight: 700;
+  font-size: 1rem;
+  text-decoration: none;
+  text-align: center;
+  cursor: pointer;
+  border: 0;
+  padding: 12px 28px;
+}
+
+/* CTA principal: pílula verde do WhatsApp, ~340×44px no original */
+.btn-whatsapp {
+  background-color: var(--verde-whatsapp);
+  color: var(--branco);
+  border-radius: 999px;
+  min-width: 340px;
+  padding: 12px 32px;
+}
+.btn-whatsapp:hover {
+  background-color: var(--verde-whatsapp-hover);
+  color: var(--branco);
+}
+
+/* Botão de compra do blog: amarelo Mercado Livre, texto preto em caixa alta */
+.btn-comprar {
+  background-color: var(--amarelo-compra);
+  color: var(--tinta);
+  border-radius: 4px;
+  text-transform: uppercase;
+  font-size: 0.9rem;
+  width: 400px;
+  max-width: 100%;
+  padding: 10px 20px;
+}
+.btn-comprar:hover { background-color: var(--amarelo-hover); color: var(--tinta); }
+
+/* Link de afiliado no texto: azul, com a seta 👉 no HTML */
+.link-afiliado { font-weight: 700; }
+
+/* ------------------------------------------------------------------ Tabelas */
+/* Única <table> do site: blog/geladeira/geladeira-hq.html (tabela de consumo).
+   O wrapper .tabela-rolavel dá rolagem horizontal em telas estreitas; a
+   min-width mantém a largura natural da tabela (~520 px) em vez de espremê-la. */
+.tabela-rolavel { overflow-x: auto; -webkit-overflow-scrolling: touch; }
+table {
+  width: 100%;
+  border-collapse: collapse;
+  margin: 1.5em 0;
+  font-size: 0.95rem;
+}
+.tabela-rolavel table { min-width: 520px; }
+th, td {
+  border: 1px solid var(--borda-clara);
+  padding: 10px 12px;
+  text-align: left;
+  vertical-align: top;
+}
+thead th {
+  background-color: var(--azul);
+  color: var(--branco);
+  font-weight: 700;
+}
+tbody tr:nth-child(even) { background-color: var(--cinza-zebra); }
+
+/* ------------------------------------------------------------- Blocos de texto */
+/* Linha de bairros atendidos (fim da seção de serviços) */
+.bairros { font-size: 0.95rem; color: var(--texto-suave); }
+
+/* ---------------------------------------------------------- Serviços (landing) */
+.servicos {
+  display: grid;
+  gap: 56px;
+}
+.servico { text-align: center; }
+.servico figure { margin: 0 0 12px; }
+.servico img {
+  width: 400px;
+  max-width: 100%;
+  margin: 0 auto;
+  border-radius: var(--raio);
+}
+.servico figcaption {
+  font-size: 0.9rem;
+  color: var(--texto-suave);
+  margin-top: 8px;
+}
+.servico h3 { margin-bottom: 0.4em; }
+
+/* Mural "Antes e Depois" (fase 7): 3 fotos lado a lado no desktop */
+.mural-antes-depois {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 24px;
+}
+.mural-antes-depois .servico img { width: 100%; }
+
+/* --------------------------------------------------------------- Depoimentos */
+/* Grade de 3 colunas, SEM cartão/fundo/borda e SEM estrelas (original) */
+.depoimentos {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 40px;
+}
+.depoimento { text-align: center; }
+.depoimento img {
+  width: 300px;
+  max-width: 100%;
+  margin: 0 auto 16px;
+  border-radius: var(--raio);
+}
+.depoimento blockquote {
+  margin: 0 0 10px;
+  font-size: 0.95rem;
+  quotes: "“" "”";
+}
+.depoimento cite {
+  font-style: normal;
+  font-weight: 700;
+  font-size: 0.95rem;
+}
+
+/* ------------------------------------------- Faixa escura "Como Contratar" */
+.faixa-escura {
+  background-color: var(--azul-faixa);
+  color: var(--branco);
+  padding: var(--espaco-secao) 0;
+}
+.faixa-escura h2 { color: var(--branco); text-align: center; }
+.faixa-escura .prose { text-align: left; }
+.faixa-escura ul.quadrado li::marker { color: var(--amarelo-estrela); }
+
+/* Cartão do widget de WhatsApp dentro da faixa escura */
+.widget-whatsapp {
+  background: var(--branco);
+  color: var(--tinta);
+  border-radius: var(--raio);
+  max-width: 560px;
+  margin: 40px auto 0;
+  padding: 28px;
+  text-align: center;
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.25);
+}
+.widget-whatsapp h3 { font-family: var(--fonte-texto); font-size: 1.15rem; }
+.widget-whatsapp p { color: var(--texto-suave); }
+
+/* ---------------------------------------------------------------------- FAQ */
+/* Formato simples do original: pergunta em negrito + resposta, sem sanfona */
+.faq-pergunta {
+  font-weight: 700;
+  font-size: 1.02rem;
+  margin: 0 0 0.35em;
+}
+.faq-resposta { margin: 0 0 1.4em; }
+.faq-item:last-child .faq-resposta { margin-bottom: 0; }
+
+/* Variante numerada do blog ("1. O que causa...?") */
+.faq-numerada { counter-reset: faq; }
+.faq-numerada .faq-pergunta::before {
+  counter-increment: faq;
+  content: counter(faq) ". ";
+}
+
+/* ------------------------------------------------------------- Contato final */
+.contato-final { text-align: center; }
+.contato-final h2 { margin-bottom: 0.5em; }
+
+/* -------------------------------------------------------------------- Rodapé */
+.site-footer {
+  background-color: var(--azul);
+  color: var(--branco);
+  padding: 48px 0 24px;
+  font-size: 0.88rem;
+}
+.footer-grid {
+  max-width: var(--coluna-larga);
+  margin: 0 auto;
+  padding: 0 24px;
+  display: grid;
+  grid-template-columns: 1.4fr 1fr 1.2fr;
+  gap: 40px;
+}
+.site-footer h3 {
+  font-family: var(--fonte-texto);
+  color: var(--branco);
+  font-size: 1rem;
+  text-align: left;
+}
+.site-footer a { color: var(--branco); }
+.site-footer p { margin-bottom: 0.7em; }
+
+/* Logo do rodapé: quadrado amarelo com "E" preto + nome em negrito */
+.logo-rodape {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  font-weight: 700;
+  font-size: 1.05rem;
+  margin-bottom: 12px;
+}
+.logo-rodape .logo-e {
+  background: var(--amarelo-logo);
+  color: var(--tinta);
+  width: 44px;
+  height: 44px;
+  border-radius: 8px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 1.5rem;
+  font-weight: 700;
+  flex: none;
+}
+
+.links-uteis { list-style: none; margin: 0; padding: 0; }
+.links-uteis li { margin-bottom: 8px; }
+
+.copyright {
+  text-align: center;
+  font-size: 0.8rem;
+  margin: 40px 0 0;
+  padding: 0 24px;
+}
+
+/* ================================================================== Blog === */
+/* Cabeçalho do artigo: sem hero e sem faixa azul — fundo branco, H1 preto */
+.artigo-cabecalho { text-align: center; padding: 56px 24px 8px; }
+.artigo-cabecalho h1 { color: var(--tinta); }
+.byline {
+  font-size: 0.95rem;
+  font-weight: 400;
+  color: var(--tinta);
+}
+.byline strong { font-weight: 700; }
+
+/* Lista de perguntas que o artigo responde ("Sou eletricista profissional
+   e abaixo vou responder:") — sem caixa de sumário no original */
+.responder-lista { text-align: left; }
+
+/* Figuras do passo a passo: ~400px, à esquerda, legenda simples sem borda */
+.figura { margin: 0 0 1.6em; }
+.figura img {
+  width: 400px;
+  max-width: 100%;
+  border-radius: var(--raio);
+}
+.figura figcaption {
+  font-size: 0.9rem;
+  color: var(--texto-suave);
+  text-align: center;
+  width: 400px;
+  max-width: 100%;
+  margin-top: 8px;
+}
+
+/* Bloco de produto recomendado: foto à esquerda, texto à direita */
+.produto-recomendado {
+  display: grid;
+  grid-template-columns: 400px 1fr;
+  gap: 28px;
+  align-items: start;
+  margin: 2em 0;
+}
+.produto-recomendado h3 { text-align: center; grid-column: 1 / -1; }
+.produto-recomendado img {
+  width: 400px;
+  max-width: 100%;
+  border-radius: var(--raio);
+}
+.produto-recomendado .btn-comprar { margin-top: 12px; }
+
+/* "A visão do técnico:" — negrito e sublinhado, como no original */
+.visao-tecnico {
+  font-weight: 700;
+  text-decoration: underline;
+}
+
+/* Lista de especificações do produto (ex.: filtro Cavalete) */
+.especificacoes { list-style: square; padding-left: 1.4em; }
+.especificacoes li { margin-bottom: 0.4em; }
+
+/* "Leia Também:" — link de artigo relacionado */
+.leia-tambem { font-weight: 700; }
+
+/* Calculadoras (IM-19, 2026-12-08): bloco único movido dos <style> inline de
+   qual-transformador-usar-calculadora-online.html,
+   torneira-eletrica-gasta-menos-energia.html e ar-condicionado-hq.html */
+.calculadora { border: 2px solid var(--azul); border-radius: 8px; padding: 1.2em 1.4em; margin: 0 0 1.6em; background: var(--fundo-calculadora); }
+.calculadora h2 { margin-top: 0; }
+.calculadora label { display: block; font-weight: 700; margin: 0.8em 0 0.3em; }
+.calculadora input, .calculadora select { font-size: 1rem; padding: 0.5em 0.6em; border: 1px solid var(--azul); border-radius: 4px; width: 100%; max-width: 320px; box-sizing: border-box; }
+.calculadora .btn-calcular { display: inline-block; margin-top: 1em; padding: 0.7em 1.6em; background: var(--azul); color: var(--branco); font-weight: 700; font-size: 1rem; border: none; border-radius: 4px; cursor: pointer; }
+.calculadora .resultado { margin-top: 1em; font-size: 1.05rem; }
+.calculadora .resultado strong { color: var(--azul); }
+
+/* Sobre o autor: SEM caixa e SEM fundo — título centralizado, foto
+   arredondada (~20px) à esquerda, texto à direita */
+.autor-box {
+  display: grid;
+  grid-template-columns: 300px 1fr;
+  gap: 28px;
+  align-items: start;
+  margin: 2.5em 0 1.5em;
+}
+.autor-box h2 { grid-column: 1 / -1; text-align: center; }
+.autor-box img {
+  width: 300px;
+  max-width: 100%;
+  border-radius: 20px;
+}
+
+/* Aviso de afiliados: parágrafo simples no fluxo, sem caixa nem ícone */
+.aviso-afiliados { font-size: 0.92rem; color: var(--texto-suave); }
+
+/* Perfil profissional (Sobre): lista de fatos com marcador quadrado */
+.perfil-lista { list-style: square; padding-left: 1.4em; }
+.perfil-lista li { margin-bottom: 0.55em; }
+
+/* =============================================================== Responsivo */
+@media (max-width: 1024px) {
+  .produto-recomendado { grid-template-columns: 320px 1fr; }
+  .produto-recomendado img { width: 320px; }
+  .autor-box { grid-template-columns: 240px 1fr; }
+  .autor-box img { width: 240px; }
+}
+
+@media (max-width: 768px) {
+  :root { --espaco-secao: 48px; }
+
+  h1, .hero h1 { font-size: 1.9rem; }
+  h2 { font-size: 1.5rem; }
+  h3 { font-size: 1.15rem; }
+
+  .header-inner { flex-wrap: wrap; }
+  .main-nav ul { gap: 0; }
+
+  .hero { padding: 64px 20px; }
+  .hero--foto { min-height: 70vh; }
+  .retrato-hero { width: 280px; }
+
+  .depoimentos { grid-template-columns: 1fr; }
+  /* Depoimentos menores no mobile (fase 7): 180px em vez de 100% da coluna */
+  .depoimento img { width: 180px; }
+  .mural-antes-depois { grid-template-columns: 1fr; }
+  .footer-grid { grid-template-columns: 1fr; gap: 32px; }
+
+  .produto-recomendado,
+  .autor-box { grid-template-columns: 1fr; }
+  .produto-recomendado h3,
+  .autor-box h2 { grid-column: auto; }
+  .produto-recomendado img,
+  .autor-box img { margin: 0 auto; }
+  .produto-recomendado .btn-comprar { width: 100%; }
+
+  .btn-whatsapp { min-width: 0; width: 100%; }
+  .figura img, .figura figcaption { width: 100%; }
+}
+
+@media (max-width: 560px) {
+  .hero { padding: 48px 16px; }
+  .servico img { width: 100%; }
+}
+
+/* -------------------------------------------------------------------- Impressão */
+@media print {
+  .site-header, .site-footer, .btn, .hero-rolar { display: none; }
+  body { font-size: 12pt; }
+  .prose { max-width: none; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+}
+
+/* ===================================================== Índice do blog (blog/index.html) */
+/* Cabeçalho do índice: como o .artigo-cabecalho — fundo branco, H1 preto, centrado */
+.indice-cabecalho { text-align: center; padding: 56px 24px 8px; }
+.indice-cabecalho h1 { color: var(--tinta); }
+.indice-cabecalho p {
+  max-width: var(--coluna-texto);
+  margin: 0 auto 1.1em;
+}
+
+/* Seção de cada categoria: respiro entre seções; margem para o cabeçalho
+   fixo (sticky) não cobrir o H2 ao pular pela âncora */
+.secao-categoria { padding: 40px 0 8px; scroll-margin-top: 90px; }
+.secao-categoria h2 { margin-bottom: 1em; }
+
+/* Grade de cards: 3 colunas, como .depoimentos; colapsa em mobile */
+.grade-artigos {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 32px;
+}
+
+/* Card do artigo: borda leve, imagem no topo, texto em coluna, CTA no fim */
+.card-artigo {
+  display: flex;
+  flex-direction: column;
+  border: 1px solid var(--borda-clara);
+  border-radius: var(--raio);
+  overflow: hidden;
+}
+.card-artigo img {
+  width: 100%;
+  aspect-ratio: 16 / 10;
+  object-fit: cover;
+}
+.card-artigo h3 {
+  font-size: 1.15rem;
+  margin: 0;
+  padding: 20px 20px 0;
+  text-align: left;
+}
+.card-artigo p {
+  font-size: 0.95rem;
+  color: var(--texto-suave);
+  margin: 0;
+  padding: 12px 20px 20px;
+}
+.link-artigo {
+  font-weight: 700;
+  text-decoration: none;
+  margin-top: auto;
+  padding: 0 20px 20px;
+}
+.link-artigo:hover { text-decoration: underline; }
+
+@media (max-width: 1024px) {
+  .grade-artigos { grid-template-columns: repeat(2, 1fr); }
+}
+
+@media (max-width: 768px) {
+  .grade-artigos { grid-template-columns: 1fr; }
+  /* K-12: header sticky quebra em 2 linhas no mobile (~110px) */
+  .secao-categoria { scroll-margin-top: 130px; }
+}
+
+/* Marca do cabeçalho — imagem banner-1 (troca do menu 2026-12-06) */
+.brand img { display: block; height: 44px; width: auto; }
+
+/* Vídeos do YouTube — padrão responsivo 16:9 (CR-1 / K-8, 2026-12-08) */
+.video-embed {
+  position: relative;
+  padding-bottom: 56.25%;
+  height: 0;
+  overflow: hidden;
+  max-width: 100%;
+  margin: 2em 0;
+}
+.video-embed iframe {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  border: 0;
+}
+.video {
+  position: relative;
+  max-width: 100%;
+  margin: 2em 0;
+}
+.video iframe {
+  display: block;
+  width: 100%;
+  aspect-ratio: 16 / 9;
+  border: 0;
+}
