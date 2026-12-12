@@ -14,6 +14,11 @@
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:image" content="https://www.eletricistasantos.com/assets/img/inicio/banner-1.png">
 <link rel="stylesheet" href="assets/css/style.css">
+<style>
+/* Botao "Ver no Google Maps" (contatos.html): azul do site, como .btn-calcular */
+.btn-maps { background-color: var(--azul); color: var(--branco); border-radius: 4px; }
+.btn-maps:hover { background-color: var(--azul-hero); color: var(--branco); }
+</style>
 <script type="application/ld+json">
 {
   "@context": "https://schema.org",
@@ -125,6 +130,22 @@
         {
           "@type": "Place",
           "name": "José Menino"
+        },
+        {
+          "@type": "Place",
+          "name": "Marapé"
+        },
+        {
+          "@type": "Place",
+          "name": "Campo Grande"
+        },
+        {
+          "@type": "Place",
+          "name": "Vila Belmiro"
+        },
+        {
+          "@type": "Place",
+          "name": "Encruzilhada"
         }
       ]
     }
@@ -136,15 +157,17 @@
 <a class="skip-link" href="#conteudo">Pular para o conteúdo principal</a>
 <header class="site-header">
   <div class="header-inner">
-    <a class="brand" href="index.html"><picture><source type="image/webp" srcset="assets/img/inicio/banner-1-440.webp"><img src="assets/img/inicio/banner-1-440.png" alt="Eletricista em Santos" width="440" height="88" decoding="async"></picture></a>
+    <a class="brand" href="index.html"><picture><source type="image/webp" srcset="assets/img/inicio/logo-eletricista-transparente.webp"><img src="assets/img/inicio/logo-eletricista-transparente.png" alt="Eletricista em Santos" width="440" height="88" decoding="async"></picture></a>
     <nav class="main-nav" aria-label="Navegação principal">
       <ul>
         <li class="has-submenu">
-          <a href="realizamos/instalador-ventilador.html" aria-haspopup="true">Serviços</a>
+          <button type="button" class="menu-pai" aria-haspopup="true" aria-expanded="false">Serviços</button>
           <ul class="submenu">
+            <li><a href="realizamos/eletricista.html">Eletricista Residencial</a></li>
             <li><a href="realizamos/instalador-ventilador.html">Instalador de Ventilador</a></li>
-            <li><a href="realizamos/troca-resistencia.html">Troca de Resistência</a></li>
+            <li><a href="realizamos/troca-resistencia.html">Instalação de Chuveiro</a></li>
             <li><a href="realizamos/troca-voltagem.html">Troca de Voltagem</a></li>
+            <li><a href="realizamos/quadro-disjuntores-dr-dps.html">Quadro de Disjuntores, DR e DPS</a></li>
           </ul>
         </li>
         <li><a href="blog/index.html">Blog</a></li>
@@ -158,13 +181,13 @@
 <section class="section">
   <div class="prose">
     <h1>Eletricista em Santos - Entre em Contato</h1>
-    <p>Fale direto com o Milton Ramos, eletricista residencial e responsável técnico por trás do portal Eletricista em Santos e do perfil Eletricista Residencial no Gonzaga. Atendimento no Gonzaga e em toda a região, com diagnóstico claro, testes finais e orçamento antes do serviço.</p>
+    <p>Fale direto com o Milton Ramos, eletricista residencial e responsável técnico por trás do portal Eletricista em Santos e do perfil Eletricista Residencial no Gonzaga. Atendimento no Gonzaga e em toda a região, com <strong>diagnóstico claro, testes finais e orçamento antes do serviço</strong>.</p>
 
     <div class="autor-box">
       <picture><source type="image/webp" srcset="assets/img/comum/milton-ramos-retrato-480w.webp 480w, assets/img/comum/milton-ramos-retrato.webp 720w" sizes="300px"><img src="assets/img/comum/milton-ramos-retrato.jpg" alt="Milton Ramos, eletricista em Santos – SP" width="720" height="720" decoding="async"></picture>
       <div>
         <h2>Milton Ramos</h2>
-        <p>Eletricista residencial e responsável técnico, com atuação prática na área elétrica e de tecnologia em Santos e na Baixada Santista.</p>
+        <p>Eletricista residencial e responsável técnico, com <strong>atuação prática na área elétrica</strong> e de tecnologia em Santos e na Baixada Santista.</p>
         <div class="avaliacao"><span class="estrelas">★★★★★</span><span class="nota">4,8/5</span><p>Mais de 125 avaliações no Google</p></div>
         <ul class="perfil-lista">
           <li><strong>Experiência:</strong> mais de 30 anos de atuação prática na área elétrica</li>
@@ -178,12 +201,13 @@
       <div class="card-artigo">
         <h3>WhatsApp e telefone</h3>
         <p><a href="tel:+5513991746134">(13) 99174-6134</a></p>
-        <p>Resposta rápida no WhatsApp, com orçamento antes do serviço.</p>
+        <p><strong>Resposta rápida no WhatsApp</strong>, com orçamento antes do serviço.</p>
       </div>
       <div class="card-artigo">
         <h3>Endereço</h3>
         <p>Av. Mal. Floriano Peixoto, 99 – Gonzaga, Santos – SP</p>
-        <p>Base de atendimento no Gonzaga.</p>
+        <p><strong>Base de atendimento no Gonzaga.</strong></p>
+        <p><a class="btn btn-maps" target="_blank" rel="noopener" href="https://www.google.com/maps/search/?api=1&query=-23.96721,-46.33638">Ver no Google Maps</a></p>
       </div>
       <div class="card-artigo">
         <h3>Horário de atendimento</h3>
@@ -193,7 +217,19 @@
     </div>
 
     <h2>Bairros atendidos</h2>
-    <p class="bairros">Gonzaga, Boqueirão, Embaré, Aparecida, Ponta da Praia, Pompeia e José Menino.</p>
+    <ul class="perfil-lista">
+      <li><a href="realizamos/gonzaga.html">Gonzaga</a></li>
+      <li><a href="realizamos/boqueirao.html">Boqueirão</a></li>
+      <li><a href="realizamos/embare.html">Embaré</a></li>
+      <li><a href="realizamos/aparecida.html">Aparecida</a></li>
+      <li><a href="realizamos/ponta-da-praia.html">Ponta da Praia</a></li>
+      <li>Pompeia</li>
+      <li>José Menino</li>
+      <li><a href="realizamos/eletricista-marape-santos-sp-orcamento-em-15-min.html">Marapé</a></li>
+      <li>Campo Grande</li>
+      <li>Vila Belmiro</li>
+      <li>Encruzilhada</li>
+    </ul>
 
     <h2>Serviços principais</h2>
     <ul class="perfil-lista">
@@ -217,7 +253,7 @@
 <footer class="site-footer">
   <div class="footer-grid">
     <div>
-      <p class="logo-rodape"><span class="logo-e">E</span>Eletricista Santos</p>
+      <p class="logo-rodape"><img src="assets/img/inicio/logo-eletricista-transparente.png" alt="Eletricista Santos" width="220" height="44"></p>
       <p>Serviços de eletricista, instalações, reparos e manutenções elétricas residenciais e comerciais em Santos-SP.</p>
     </div>
     <div>
@@ -238,5 +274,6 @@
   </div>
   <p class="copyright">© 2026 Eletricista Santos. Todos os direitos reservados.</p>
 </footer>
+  <script src="assets/js/menu.js" defer></script>
 </body>
 </html>
