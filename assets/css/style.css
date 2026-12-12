@@ -265,6 +265,9 @@ ul.quadrado li::marker { color: var(--azul); }
 
 .section { padding: var(--espaco-secao) 0; }
 .section + .section { padding-top: 0; }
+/* Respiro menor no fim de uma seção (instalador-ventilador, 2026-12-11):
+   reduz o vazio antes da seção seguinte, mantendo respiro normal. */
+.secao-compacta { padding-bottom: 40px; }
 
 /* Páginas de serviço: títulos centralizados, texto à esquerda (fase 7) */
 .page-servico .prose { text-align: left; }
@@ -326,6 +329,20 @@ ul.quadrado li::marker { color: var(--azul); }
 .main-nav a:hover,
 .main-nav a:focus-visible { background: rgba(255, 255, 255, 0.14); }
 
+.main-nav .menu-pai {
+  background: transparent;
+  border: 0;
+  color: var(--branco);
+  font: inherit;
+  font-size: 0.95rem;
+  padding: 8px 12px;
+  border-radius: 6px;
+  cursor: pointer;
+  display: inline-block;
+}
+.main-nav .menu-pai:hover,
+.main-nav .menu-pai:focus-visible { background: rgba(255, 255, 255, 0.14); }
+
 /* Submenu "Serviços" — abre no hover/foco, sem JavaScript (K-17) */
 .main-nav .has-submenu { position: relative; }
 .main-nav .submenu {
@@ -340,8 +357,23 @@ ul.quadrado li::marker { color: var(--azul); }
   padding: 8px;
   list-style: none;
 }
-.main-nav .has-submenu:hover .submenu,
-.main-nav .has-submenu:focus-within .submenu { display: block; }
+.main-nav .has-submenu:hover:not(.fechado) .submenu,
+.main-nav .has-submenu:focus-within:not(.fechado) .submenu { display: block; }
+/* .fechado (menu.js): após fechar pelo clique em "Serviços", o :hover/:focus-within
+   não reabre o painel enquanto o mouse continua sobre o link; o mouseleave remove. */
+
+/* Seta do submenu "Serviços" + abertura por clique (mobile/touch) */
+.main-nav .has-submenu > a::after,
+.main-nav .has-submenu > button::after {
+  content: "▼";
+  font-size: 0.65em;
+  margin-left: 6px;
+  display: inline-block;
+  transition: transform 0.2s;
+}
+.main-nav .has-submenu.aberto > a::after,
+.main-nav .has-submenu.aberto > button::after { transform: rotate(180deg); }
+.main-nav .has-submenu.aberto .submenu { display: block; }
 .main-nav .submenu a {
   color: var(--tinta);
   display: block;
@@ -437,6 +469,9 @@ ul.quadrado li::marker { color: var(--azul); }
   overflow: hidden;
 }
 .retrato-hero img { width: 100%; aspect-ratio: 1; object-fit: cover; }
+/* Menos vazio abaixo do retrato do hero (instalador-ventilador, 2026-12-11):
+   a primeira seção após o retrato usa 40px no topo em vez dos 72px padrão. */
+.retrato-hero + .section { padding-top: 40px; }
 
 /* ------------------------------------------------------------------- Botões */
 .btn {
@@ -481,7 +516,8 @@ ul.quadrado li::marker { color: var(--azul); }
 .link-afiliado { font-weight: 700; }
 
 /* ------------------------------------------------------------------ Tabelas */
-/* Única <table> do site: blog/geladeira/geladeira-hq.html (tabela de consumo).
+/* Tabelas do site: blog/geladeira/geladeira-hq.html (tabela de consumo) e
+   index.html (tabela de preços de referência).
    O wrapper .tabela-rolavel dá rolagem horizontal em telas estreitas; a
    min-width mantém a largura natural da tabela (~520 px) em vez de espremê-la. */
 .tabela-rolavel { overflow-x: auto; -webkit-overflow-scrolling: touch; }
@@ -492,6 +528,13 @@ table {
   font-size: 0.95rem;
 }
 .tabela-rolavel table { min-width: 520px; }
+
+/* No mobile, a min-width de 520px faz a tabela transbordar a tela (~390px)
+   e corta os valores na borda direita. Abaixo de 768px a tabela usa a
+   largura do container (texto quebra de linha); no desktop continua 520px. */
+@media (max-width: 768px) {
+  .tabela-rolavel table { min-width: 0; }
+}
 th, td {
   border: 1px solid var(--borda-clara);
   padding: 10px 12px;
@@ -514,8 +557,11 @@ tbody tr:nth-child(even) { background-color: var(--cinza-zebra); }
   display: grid;
   gap: 56px;
 }
-.servico { text-align: center; }
-.servico figure { margin: 0 0 12px; }
+/* Cards de serviço: texto à esquerda, como o restante do texto e como os
+   .card-servico da página do quadro. O mural "Antes e Depois" mantém o centro. */
+.servicos .servico, .grade-cards .servico { text-align: left; }
+.mural-antes-depois .servico { text-align: center; }
+.servico figure { margin: 0 0 24px; }
 .servico img {
   width: 400px;
   max-width: 100%;
@@ -528,6 +574,12 @@ tbody tr:nth-child(even) { background-color: var(--cinza-zebra); }
   margin-top: 8px;
 }
 .servico h3 { margin-bottom: 0.4em; }
+/* Respiro entre a grade de serviços e o título (h3) da seção seguinte
+   (ex.: legenda da última foto e "Tabela Comparativa" em eletricista.html) */
+.servicos + .prose h3 { margin-top: 24px; }
+/* Card de serviço como link (home): o artigo inteiro leva à página do serviço */
+.servico-link { display: block; color: inherit; text-decoration: none; }
+.servico-link:hover h3, .servico-link:focus-visible h3 { text-decoration: underline; }
 
 /* Mural "Antes e Depois" (fase 7): 3 fotos lado a lado no desktop */
 .mural-antes-depois {
@@ -561,6 +613,183 @@ tbody tr:nth-child(even) { background-color: var(--cinza-zebra); }
   font-weight: 700;
   font-size: 0.95rem;
 }
+
+/* Cards de imagem (página quadro-disjuntores-dr-dps, 2026-12-11):
+   grade responsiva + artigo como cartão: imagem no topo, título e
+   descrição dentro do cartão. Só as seções dessa página usam as classes. */
+.grade-cards {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+  gap: 20px;
+  align-items: start;
+}
+.card-servico {
+  display: flex;
+  flex-direction: column;
+  background: var(--branco);
+  border: 1px solid var(--borda-clara);
+  border-radius: var(--raio);
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.08);
+  overflow: hidden;
+  text-align: left;
+}
+.card-servico figure { margin: 0; }
+.card-servico img { width: 100%; height: 200px; object-fit: cover; margin: 0; border-radius: 0; }
+
+/* Variante sem corte: mostra a imagem inteira (sem o corte cover de 200px).
+   Usar só nos cards cujas fotos têm texto embutido nas bordas. */
+.card-servico.card-servico--imagem-inteira img { height: auto; object-fit: contain; }
+
+/* Foto individual fora de grade (ex.: as 3 fotos de troca-resistencia.html):
+   o .card-servico dentro de .servicos sem .grade-cards esticava até a
+   largura do .wrap (~1090px) e a foto quadrada virava um banner gigante
+   (a variante --imagem-inteira mostra a foto inteira, mas o cartão
+   continua largo demais). Limita a ~480px e centraliza, como a figura
+   de 400px do .servico. Só afeta esses cartões: nenhum outro .card-servico
+   do site está dentro de .servicos sem .grade-cards (conferido). */
+.servicos:not(.grade-cards) .card-servico {
+  max-width: 480px;
+  justify-self: center;
+}
+.card-servico figcaption { padding: 10px 16px 0; text-align: left; }
+.card-servico h3 { padding: 12px 16px 0; margin: 0 0 0.4em; text-align: left; }
+.card-servico p { margin: 0; padding: 0 16px 10px; text-align: left; }
+.card-servico p:last-of-type { padding-bottom: 16px; }
+.card-servico .servico-link { display: flex; flex-direction: column; flex: 1; }
+
+/* Botão CTA centralizado (quadro-disjuntores-dr-dps, 2026-12-11) */
+.cta-centro { text-align: center; }
+
+/* Grade 2x2 da seção Diagnóstico (quadro-disjuntores-dr-dps, 2026-12-11):
+   2 colunas no desktop, 1 coluna no mobile. Não altera .grade-cards:
+   "Antes e Depois" continua 2 lado a lado e "Serviços" 3 em fileira. */
+.grade-cards.grade-2col { grid-template-columns: repeat(2, 1fr); align-items: start; }
+@media (max-width: 768px) {
+  .grade-cards.grade-2col { grid-template-columns: 1fr; }
+}
+
+/* Espaço antes da Tabela Comparativa (mesma seção de Antes e Depois) */
+.prose h3.titulo-tabela { margin-top: 48px; }
+@media (max-width: 768px) {
+  .prose h3.titulo-tabela { margin-top: 32px; }
+}
+
+/* Cards leves: "Por que Contratar" e "Diferenciais Técnicos" */
+ul.quadro-porque,
+ul.quadro-diferenciais {
+  list-style: none;
+  padding: 0;
+  margin: 0 0 1.1em;
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 16px;
+}
+ul.quadro-porque li,
+ul.quadro-diferenciais li {
+  margin: 0;
+  background: var(--branco);
+  border: 1px solid var(--borda-clara);
+  border-radius: var(--raio);
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.06);
+  padding: 16px;
+}
+/* Modificador 2 colunas (2+2) para listas quadro-* com 4 itens, ex.:
+   "Atendimento Rápido" em troca-resistencia.html (3+1 deixava órfão).
+   1 coluna no mobile, como .grade-cards.grade-2col. */
+ul.quadro-porque.grade-2col,
+ul.quadro-diferenciais.grade-2col { grid-template-columns: repeat(2, 1fr); }
+@media (max-width: 768px) {
+  ul.quadro-porque,
+  ul.quadro-diferenciais { grid-template-columns: 1fr; }
+  ul.quadro-porque.grade-2col,
+  ul.quadro-diferenciais.grade-2col { grid-template-columns: 1fr; }
+}
+
+/* Passos numerados do protocolo NBR 5410 / NR-10 */
+ul.quadro-passos {
+  list-style: none;
+  padding: 0;
+  margin: 0 0 1.1em;
+  counter-reset: quadro-passo;
+}
+ul.quadro-passos li {
+  counter-increment: quadro-passo;
+  position: relative;
+  padding-left: 48px;
+  margin-bottom: 0.9em;
+  min-height: 32px;
+}
+ul.quadro-passos li::before {
+  content: counter(quadro-passo);
+  position: absolute;
+  left: 0;
+  top: 0;
+  width: 32px;
+  height: 32px;
+  line-height: 32px;
+  text-align: center;
+  font-weight: 700;
+  color: var(--branco);
+  background: var(--azul);
+  border-radius: 50%;
+}
+
+/* Cards das Especialidades Técnicas */
+.quadro-especialidades {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 16px;
+  margin: 0 0 1.1em;
+}
+.quadro-especialidade {
+  background: var(--branco);
+  border: 1px solid var(--borda-clara);
+  border-radius: var(--raio);
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.06);
+  padding: 16px;
+}
+.quadro-especialidade h3 { margin-top: 0; }
+.quadro-especialidade p { margin-bottom: 0; }
+@media (max-width: 768px) {
+  .quadro-especialidades { grid-template-columns: 1fr; }
+}
+
+/* FAQ em acordeão nativo (quadro-disjuntores-dr-dps, 2026-12-11):
+   <details> sem JS; o primeiro item nasce aberto (atributo open). */
+details.faq-item { margin-bottom: 1.4em; }
+details.faq-item:last-child { margin-bottom: 0; }
+details.faq-item .faq-resposta { margin-bottom: 0; }
+details.faq-item summary.faq-pergunta {
+  cursor: pointer;
+  list-style: none;
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: 16px;
+}
+details.faq-item summary.faq-pergunta::-webkit-details-marker { display: none; }
+details.faq-item summary.faq-pergunta::after {
+  content: "+";
+  flex: 0 0 auto;
+  font-size: 1.3rem;
+  line-height: 1;
+  color: var(--azul);
+}
+details.faq-item[open] summary.faq-pergunta::after { content: "–"; }
+
+/* Avaliação do Google sem foto (quadro-disjuntores-dr-dps, 2026-12-11):
+   estrelas e data da avaliação dentro do depoimento */
+.depoimento .estrelas {
+  color: var(--amarelo-estrela);
+  font-size: 1.15rem;
+  letter-spacing: 2px;
+}
+.depoimento .depoimento-data {
+  font-size: 0.9rem;
+  color: var(--texto-suave);
+}
+
+.ver-todas-avaliacoes { text-align: center; margin-top: 32px; }
 
 /* ------------------------------------------- Faixa escura "Como Contratar" */
 .faixa-escura {
@@ -604,7 +833,10 @@ tbody tr:nth-child(even) { background-color: var(--cinza-zebra); }
 }
 
 /* ------------------------------------------------------------- Contato final */
+/* Título, parágrafos E botão centralizados: os <p> herdavam o alinhamento à
+   esquerda de .page-servico .prose e o bloco parecia desalinhado. */
 .contato-final { text-align: center; }
+.contato-final .prose p, .contato-final .prose h2 { text-align: center; }
 .contato-final h2 { margin-bottom: 0.5em; }
 
 /* -------------------------------------------------------------------- Rodapé */
@@ -631,7 +863,7 @@ tbody tr:nth-child(even) { background-color: var(--cinza-zebra); }
 .site-footer a { color: var(--branco); }
 .site-footer p { margin-bottom: 0.7em; }
 
-/* Logo do rodapé: quadrado amarelo com "E" preto + nome em negrito */
+/* Logo do rodapé: imagem do logotipo (fundo transparente) */
 .logo-rodape {
   display: flex;
   align-items: center;
@@ -640,19 +872,7 @@ tbody tr:nth-child(even) { background-color: var(--cinza-zebra); }
   font-size: 1.05rem;
   margin-bottom: 12px;
 }
-.logo-rodape .logo-e {
-  background: var(--amarelo-logo);
-  color: var(--tinta);
-  width: 44px;
-  height: 44px;
-  border-radius: 8px;
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  font-size: 1.5rem;
-  font-weight: 700;
-  flex: none;
-}
+.logo-rodape img { width: 220px; max-width: 100%; height: auto; display: block; }
 
 .links-uteis { list-style: none; margin: 0; padding: 0; }
 .links-uteis li { margin-bottom: 8px; }

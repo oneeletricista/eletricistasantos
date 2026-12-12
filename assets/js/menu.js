@@ -1,43 +1,41 @@
-// Menu responsivo e submenu acessível (sem dependências)
+/* Menu "Serviços": clique abre/fecha o dropdown (essencial para mobile/touch).
+   O gatilho é um <button> (não um link), para que clique com o botão do meio
+   ou "abrir em nova aba" não redirecione para a página do ventilador.
+   Ao fechar pelo clique, .fechado bloqueia o :hover/:focus-within do CSS
+   (que manteria o painel visível com o mouse sobre o botão) e o blur() tira o
+   foco do botão; o mouseleave e a reabertura removem .fechado. */
 (function () {
-  var toggle = document.querySelector('.nav-toggle');
-  var nav = document.getElementById('menu-principal');
-  if (toggle && nav) {
-    toggle.addEventListener('click', function () {
-      var expanded = toggle.getAttribute('aria-expanded') === 'true';
-      toggle.setAttribute('aria-expanded', String(!expanded));
-      nav.classList.toggle('is-open', !expanded);
-    });
+  var item = document.querySelector('.main-nav .has-submenu');
+  if (!item) return;
+  var botao = item.querySelector('button.menu-pai');
+  if (!botao) return;
+
+  function fechar() {
+    item.classList.remove('aberto');
+    botao.setAttribute('aria-expanded', 'false');
   }
 
-  var subParents = document.querySelectorAll('.main-nav .has-submenu');
-  subParents.forEach(function (item) {
-    var link = item.querySelector('a[aria-haspopup="true"]');
-    if (!link) return;
-    link.setAttribute('aria-expanded', 'false');
-    link.addEventListener('click', function (e) {
-      if (window.matchMedia('(max-width: 768px)').matches || ('ontouchstart' in window)) {
-        if (!item.classList.contains('is-submenu-open')) {
-          e.preventDefault();
-          item.classList.add('is-submenu-open');
-          link.setAttribute('aria-expanded', 'true');
-        }
-      }
-    });
+  botao.addEventListener('click', function (e) {
+    e.preventDefault();
+    var aberto = item.classList.toggle('aberto');
+    botao.setAttribute('aria-expanded', aberto ? 'true' : 'false');
+    if (aberto) {
+      item.classList.remove('fechado');
+    } else {
+      item.classList.add('fechado');
+      botao.blur();
+    }
+  });
+
+  item.addEventListener('mouseleave', function () {
+    item.classList.remove('fechado');
+  });
+
+  document.addEventListener('click', function (e) {
+    if (!item.contains(e.target)) fechar();
   });
 
   document.addEventListener('keydown', function (e) {
-    if (e.key === 'Escape') {
-      if (toggle && nav && nav.classList.contains('is-open')) {
-        toggle.setAttribute('aria-expanded', 'false');
-        nav.classList.remove('is-open');
-        toggle.focus();
-      }
-      subParents.forEach(function (item) {
-        item.classList.remove('is-submenu-open');
-        var link = item.querySelector('a[aria-haspopup="true"]');
-        if (link) link.setAttribute('aria-expanded', 'false');
-      });
-    }
+    if (e.key === 'Escape') fechar();
   });
 })();
