@@ -39,3 +39,36 @@
     if (e.key === 'Escape') fechar();
   });
 })();
+
+/* Hambúrguer no celular (só nas páginas com .menu-hamburguer, hoje a index):
+   abre/fecha o painel do menu; fecha ao tocar fora, no Escape ou num link. */
+(function () {
+  var cabecalho = document.querySelector('.site-header--inicial');
+  if (!cabecalho) return;
+  var botao = cabecalho.querySelector('.menu-hamburguer');
+  if (!botao) return;
+
+  function fechar() {
+    cabecalho.classList.remove('menu-aberto');
+    botao.setAttribute('aria-expanded', 'false');
+    botao.setAttribute('aria-label', 'Abrir menu de navegação');
+  }
+
+  botao.addEventListener('click', function () {
+    var aberto = cabecalho.classList.toggle('menu-aberto');
+    botao.setAttribute('aria-expanded', aberto ? 'true' : 'false');
+    botao.setAttribute('aria-label', aberto ? 'Fechar menu de navegação' : 'Abrir menu de navegação');
+  });
+
+  cabecalho.querySelectorAll('.main-nav a').forEach(function (link) {
+    link.addEventListener('click', fechar);
+  });
+
+  document.addEventListener('click', function (e) {
+    if (!cabecalho.contains(e.target)) fechar();
+  });
+
+  document.addEventListener('keydown', function (e) {
+    if (e.key === 'Escape') fechar();
+  });
+})();
