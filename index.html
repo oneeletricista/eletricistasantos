@@ -322,10 +322,11 @@
 </head>
 <body class="page-servico">
 <a class="skip-link" href="#conteudo">Pular para o conteúdo principal</a>
-<header class="site-header">
+<header class="site-header site-header--inicial">
   <div class="header-inner">
     <a class="brand" href="index.html"><picture><source type="image/webp" srcset="assets/img/inicio/logo-eletricista-transparente.webp"><img src="assets/img/inicio/logo-eletricista-transparente.png" alt="Eletricista em Santos" width="440" height="88" decoding="async"></picture></a>
-    <nav class="main-nav" aria-label="Navegação principal">
+    <button type="button" class="menu-hamburguer" aria-controls="navegacao-principal" aria-expanded="false" aria-label="Abrir menu de navegação">☰</button>
+    <nav class="main-nav" id="navegacao-principal" aria-label="Navegação principal">
       <ul>
         <li class="has-submenu">
           <button type="button" class="menu-pai" aria-haspopup="true" aria-expanded="false">Serviços</button>
@@ -342,19 +343,24 @@
       </ul>
     </nav>
   </div>
+  <noscript><style>@media (max-width: 768px) { .site-header--inicial .main-nav { display: block; } .site-header--inicial .menu-hamburguer { display: none; } }</style></noscript>
 </header>
 <main id="conteudo">
 
-<section class="hero hero--azul">
-  <h1>Eletricista Residencial em Santos — Milton Ramos (Gonzaga e Região)</h1>
-  <p class="hero-subtitulo"><strong>Diagnóstico preciso e reparos elétricos</strong> dentro da norma NBR 5410, com orçamento transparente antes do serviço.</p>
-  <div class="avaliacao">
-    <span class="estrelas">★★★★★</span><span class="nota">4,8/5</span>
-    <p>+125 avaliações reais no Google</p>
+<section class="hero hero--azul hero--inicial">
+  <div class="hero-grade">
+    <div class="hero-texto">
+      <h1>Eletricista Residencial em Santos — Milton Ramos</h1>
+      <p class="hero-linha">Atendimento rápido no Gonzaga, Boqueirão, Ponta da Praia e região.</p>
+      <p class="hero-subtitulo"><strong>Diagnóstico preciso e reparos elétricos</strong> dentro da norma NBR 5410, com orçamento transparente antes do serviço.</p>
+      <p class="hero-avaliacao"><span class="estrelas" aria-hidden="true">★★★★★</span> <strong>4,8/5</strong> (+125 avaliações reais no Google)</p>
+      <a target="_blank" class="btn btn-whatsapp" href="https://wa.me/5513991746134?text=Ol%C3%A1!%20Encontrei%20seu%20site%20no%20Google%20e%20gostaria%20de%20um%20or%C3%A7amento" rel="noopener">Falar no WhatsApp</a>
+    </div>
+    <figure class="hero-foto">
+      <picture><source type="image/webp" srcset="assets/img/inicio/milton-ramos-hero-inicial-480w.webp 480w, assets/img/inicio/milton-ramos-hero-inicial.webp 720w" sizes="340px"><img src="assets/img/inicio/milton-ramos-hero-inicial.jpg" alt="Milton Ramos, eletricista em Santos – SP" width="720" height="720" fetchpriority="high" decoding="async"></picture>
+    </figure>
   </div>
-  <a target="_blank" class="btn btn-whatsapp" href="https://wa.me/5513991746134?text=Ol%C3%A1!%20Encontrei%20seu%20site%20no%20Google%20e%20gostaria%20de%20um%20or%C3%A7amento" rel="noopener">Falar no WhatsApp</a>
 </section>
-<div class="retrato-hero"><picture><source type="image/webp" srcset="assets/img/comum/milton-ramos-retrato-480w.webp 480w, assets/img/comum/milton-ramos-retrato.webp 720w" sizes="(max-width: 480px) 480px, 800px"><img src="assets/img/comum/milton-ramos-retrato.jpg" alt="Milton Ramos, eletricista em Santos – SP" width="720" height="720" fetchpriority="high" decoding="async"></picture></div>
 
 <section class="section">
   <div class="prose">
@@ -363,65 +369,90 @@
   </div>
 </section>
 
-<section class="section">
+<section class="section faixa-res faixa-res--azul" aria-labelledby="manutencao-inicial-title">
   <div class="wrap">
-    <div class="prose">
-      <h2>Serviços Elétricos Mais Solicitados em Santos – SP</h2>
-      <p>Soluções técnicas com foco na <strong>durabilidade das instalações diante do clima litorâneo</strong> dentro das normas da NBR 5410 e NR-10:</p>
-    </div>
-    <div class="servicos grade-cards grade-2col">
-      <article class="servico card-servico">
-        <a class="servico-link" href="realizamos/troca-voltagem.html">
-        <figure>
-          <picture><source type="image/webp" srcset="assets/img/inicio/quadro-disjuntores-480w.webp 480w, assets/img/inicio/quadro-disjuntores.webp 720w" sizes="(max-width: 480px) 480px, 800px"><img src="assets/img/inicio/quadro-disjuntores.jpg" alt="Quadro de disjuntores" width="720" height="720" loading="lazy" decoding="async"></picture>
-        </figure>
-        <h3>Troca de Voltagem (220v para 110v)</h3>
-        <p>Avaliação da fiação, dimensionamento dos cabos e disjuntores no quadro antes de qualquer intervenção para garantir segurança, compatibilidade dos equipamentos e conformidade com as condições existentes da instalação.</p>
-        </a>
-      </article>
-      <article class="servico card-servico">
-        <a class="servico-link" href="realizamos/eletricista.html">
-        <figure>
-          <picture><source type="image/webp" srcset="assets/img/inicio/manutencao-preventiva-480w.webp 480w, assets/img/inicio/manutencao-preventiva.webp 720w" sizes="(max-width: 480px) 480px, 800px"><img src="assets/img/inicio/manutencao-preventiva.jpg" alt="Serviço de manutenção preventiva pelo eletricista Milton" width="720" height="720" loading="lazy" decoding="async"></picture>
-        </figure>
-        <h3>Inspeção Elétrica Residencial em Santos</h3>
-        <p>Nas inspeções residenciais que realizo, o foco é antecipar falhas invisíveis a olho nu.</p>
-        <p>Durante a avaliação, verifico minuciosamente:</p>
-        <ul class="quadrado">
-          <li><strong>Oxidação por Maresia:</strong> Identificação de corrosão em bornes, disjuntores e conexões expostas pela umidade típica do litoral.</li>
-          <li><strong>Dimensionamento Real vs. Carga Atual:</strong> Análise se a fiação original suporta eletrodomésticos modernos de alta potência (como ar-condicionado inverter e cooktops).</li>
-          <li><strong>Eficiência do Aterramento e Dispositivos DR:</strong> Testes práticos para garantir que a proteção contra choques e surtos elétricos esteja operando perfeitamente.</li>
-        </ul>
-        <p>O objetivo é fornecer informações claras para que você compreenda o estado da instalação elétrica e possa tomar decisões mais seguras sobre eventuais correções ou melhorias.</p>
-        </a>
-      </article>
-      <article class="servico card-servico">
-        <a class="servico-link" href="realizamos/instalador-ventilador.html">
-        <figure>
-          <picture><source type="image/webp" srcset="assets/img/comum/milton-ramos-manutencao-ventilador-480w.webp 480w, assets/img/comum/milton-ramos-manutencao-ventilador-800w.webp 800w, assets/img/comum/milton-ramos-manutencao-ventilador.webp 1616w" sizes="(max-width: 480px) 480px, 800px"><img src="assets/img/comum/milton-ramos-manutencao-ventilador.jpg" alt="Eletricista Milton fazendo manutenção de ventilador de teto" width="1616" height="1584" loading="lazy" decoding="async"></picture>
-        </figure>
-        <h3>Instalação de Ventilador de Teto</h3>
-        <p>Instalação e substituição de ventiladores de teto, com verificação do ponto elétrico, fixação segura e testes de funcionamento.</p>
-        </a>
-      </article>
-      <article class="servico card-servico">
-        <a class="servico-link" href="realizamos/troca-resistencia.html">
-        <figure>
-          <picture><source type="image/webp" srcset="assets/img/inicio/chuveiro-instalado-480w.webp 480w, assets/img/inicio/chuveiro-instalado-800w.webp 800w, assets/img/inicio/chuveiro-instalado.webp 2048w" sizes="(max-width: 480px) 480px, 800px"><img src="assets/img/inicio/chuveiro-instalado.jpg" alt="Chuveiro instalado pelo eletricista Milton" width="2048" height="2048" loading="lazy" decoding="async"></picture>
-        </figure>
-        <h3>Instalação de Chuveiro e Troca de Resistência</h3>
-        <p>Instalação de chuveiros elétricos, torneiras elétricas, tomadas, interruptores e luminárias/LED.</p>
-        <p>Identificação de curtos-circuitos, troca de disjuntores desarmando e correção de falhas na rede.</p>
-        </a>
-      </article>
-    </div>
-    <div class="prose">
-      <p class="bairros"><strong>Atendimento Local Ágil em Santos:</strong> Base estratégica no Gonzaga para <strong>atendimento rápido nos bairros</strong> Gonzaga, Boqueirão, Embaré, Aparecida, Ponta da Praia, Pompeia, José Menino, Marapé, Campo Grande, Vila Belmiro e Encruzilhada.</p>
-    </div>
+    <h2 id="manutencao-inicial-title">Instalação e Manutenção Técnica em Santos</h2>
+    <p>Em casas e apartamentos de Santos, o atendimento é conduzido por <strong>Milton Ramos</strong>, com <strong>mais de 30 anos de experiência prática</strong> em manutenção elétrica residencial.</p>
+    <p>Na Baixada Santista, a maresia, a umidade constante e as variações de rede aceleram a oxidação de bornes, o aquecimento de conexões e o desgaste de disjuntores. Por isso, todo diagnóstico e reparo segue a <strong>ABNT NBR 5410</strong> (Instalações Elétricas de Baixa Tensão), priorizando segurança contra choques e curtos, prevenção de sobrecargas e eficiência energética.</p>
+    <p class="bairros-res"><strong>Bairros atendidos em Santos:</strong> Gonzaga, Boqueirão, Embaré, Aparecida, Ponta da Praia, Pompeia, José Menino, Marapé, Campo Grande, Vila Belmiro e Encruzilhada.</p>
   </div>
 </section>
 
-<section class="section">
+<section class="section faixa-res faixa-res--branca" aria-labelledby="servicos-inicial-title">
+  <div class="wrap">
+    <h2 id="servicos-inicial-title">Serviços Residenciais Especializados</h2>
+    <article class="item-servico-res">
+      <figure>
+        <picture><source type="image/webp" srcset="assets/img/inicio/medicao-tomada-220v-campo-grande-santos-480w.webp 480w, assets/img/inicio/medicao-tomada-220v-campo-grande-santos.webp 720w" sizes="(max-width: 768px) 460px, 320px"><img src="assets/img/inicio/medicao-tomada-220v-campo-grande-santos.jpg" alt="Medição de tensão elétrica em tomada residencial no bairro Campo Grande em Santos" width="720" height="720" loading="lazy" decoding="async"></picture>
+        <figcaption>Medição de tomada no bairro Campo Grande, em Santos</figcaption>
+      </figure>
+      <div class="item-servico-corpo">
+        <h3>Troca de Voltagem 220V para 127V</h3>
+        <p>Como a rede padrão em Santos opera prioritariamente em 220V, a adaptação para aparelhos em 110V/127V exige reconfiguração segura no quadro de distribuição.</p>
+        <ul>
+          <li><strong>Procedimento:</strong> Identificação e separação de fases no quadro de disjuntores, mantendo o equilíbrio de cargas sem risco de curto-circuito.</li>
+          <li><strong>Aplicações:</strong> Circuitos para geladeiras, lavadoras de roupas, air fryers e equipamentos importados.</li>
+        </ul>
+        <p>Saiba mais: <a href="realizamos/troca-voltagem.html">Troca de Voltagem de 220V para 110V/127V</a></p>
+      </div>
+    </article>
+    <article class="item-servico-res">
+      <figure>
+        <picture><source type="image/webp" srcset="assets/img/inicio/chuveiro-instalado-jose-menino-santos-480w.webp 480w, assets/img/inicio/chuveiro-instalado-jose-menino-santos.webp 720w" sizes="(max-width: 768px) 460px, 320px"><img src="assets/img/inicio/chuveiro-instalado-jose-menino-santos.jpg" alt="Chuveiro elétrico instalado com segurança em apartamento no bairro José Menino, Santos" width="720" height="720" loading="lazy" decoding="async"></picture>
+        <figcaption>Chuveiro instalado no bairro José Menino, em Santos</figcaption>
+      </figure>
+      <div class="item-servico-corpo">
+        <h3>Instalação de Chuveiro Elétrico e Troca de Resistência</h3>
+        <p>Instalação dimensionada de acordo com a potência nominal do chuveiro e a capacidade do circuito dedicado.</p>
+        <ul>
+          <li><strong>Segurança:</strong> Uso de conectores adequados e conferência de aterramento para reduzir riscos de choques e superaquecimento da fiação.</li>
+        </ul>
+        <p>Saiba mais: <a href="realizamos/troca-resistencia.html">Instalação de Chuveiro e Troca de Resistência</a></p>
+      </div>
+    </article>
+    <article class="item-servico-res">
+      <figure>
+        <picture><source type="image/webp" srcset="assets/img/inicio/ventilador-de-teto-gonzaga-santos-480w.webp 480w, assets/img/inicio/ventilador-de-teto-gonzaga-santos.webp 720w" sizes="(max-width: 768px) 460px, 320px"><img src="assets/img/inicio/ventilador-de-teto-gonzaga-santos.jpg" alt="Instalação de ventilador de teto em ambiente residencial no Gonzaga, Santos" width="720" height="720" loading="lazy" decoding="async"></picture>
+        <figcaption>Instalação de ventilador de teto no Gonzaga, em Santos</figcaption>
+      </figure>
+      <div class="item-servico-corpo">
+        <h3>Instalação de Ventilador de Teto</h3>
+        <p>Montagem e fixação conforme as especificações do fabricante, respeitando o balanceamento para evitar vibrações, ruídos e quedas.</p>
+        <ul>
+          <li><strong>Compatibilidade:</strong> Modelos de marcas como Aliseu, Arno, Britânia, Spirit, Mondial e Tron.</li>
+        </ul>
+        <p>Saiba mais: <a href="realizamos/instalador-ventilador.html">Instalador de Ventilador de Teto em Santos</a></p>
+      </div>
+    </article>
+    <article class="item-servico-res">
+      <figure>
+        <picture><source type="image/webp" srcset="assets/img/inicio/fuga-de-corrente-caixa-de-passagem-480w.webp 480w, assets/img/inicio/fuga-de-corrente-caixa-de-passagem.webp 560w" sizes="(max-width: 768px) 460px, 320px"><img src="assets/img/inicio/fuga-de-corrente-caixa-de-passagem.jpg" alt="Inspeção de fiação em caixa de passagem para identificar fuga de corrente elétrica" width="560" height="720" loading="lazy" decoding="async"></picture>
+        <figcaption>Inspeção em caixa de passagem para detecção de fuga de corrente</figcaption>
+      </figure>
+      <div class="item-servico-corpo">
+        <h3>Visita Técnica para Detecção de Fuga de Corrente</h3>
+        <p>Inspeção direcionada a circuitos, tomadas e pontos de conexão para identificar fugas de corrente que comprometem a segurança e elevam o consumo.</p>
+        <p>Quando necessário, os reparos são executados para restabelecer o isolamento e a proteção do circuito.</p>
+        <p>Saiba mais: <a href="realizamos/eletricista.html">Detecção de Fuga de Energia</a></p>
+      </div>
+    </article>
+    <article class="item-servico-res">
+      <div class="item-servico-corpo">
+        <h3>Diagnóstico e Medição de Fuga de Energia</h3>
+        <p>Contas de energia fora do padrão costumam sinalizar fuga de corrente ou sobrecarga nos circuitos residenciais.</p>
+        <p>A avaliação técnica preventiva abrange:</p>
+        <ul>
+          <li><strong>Medição com Multímetro e Alicate Amperímetro:</strong> Verificação de fuga de corrente em eletrodutos, tomadas e cargas.</li>
+          <li><strong>Inspeção do Quadro de Distribuição:</strong> Identificação de conexões frouxas, disjuntores aquecidos e condutores fora da faixa térmica.</li>
+          <li><strong>Inspeção de Isolamento:</strong> Análise de cabos antigos ou com isolamento comprometido que geram perdas contínuas.</li>
+        </ul>
+        <p>Saiba mais: <a href="realizamos/quadro-disjuntores-dr-dps.html">Quadro de Disjuntores, DR e DPS em Santos</a></p>
+      </div>
+    </article>
+  </div>
+</section>
+
+<section class="section secao-azul-inicial">
   <div class="prose">
     <h2>Atendimento com Segurança e Transparência</h2>
     <p>Para garantir a <strong>máxima proteção da sua família</strong> e do seu imóvel, todos os serviços de instalação e manutenção elétrica residencial são executados sob rigorosos padrões técnicos e orçamentos com transparência total.</p>
@@ -473,7 +504,7 @@
   </div>
 </section>
 
-<section class="section">
+<section class="section secao-azul-inicial">
   <div class="prose">
     <h2>Quem Será o Responsável Técnico pelo Atendimento?</h2>
     <p>Esqueça intermediários ou equipes terceirizadas: aqui você fala e é atendido <strong>diretamente pelo eletricista Milton Ramos</strong>, profissional com mais de 30 anos de atuação dedicada exclusivamente a instalações e manutenções elétricas residenciais na Baixada Santista.</p>
@@ -519,27 +550,31 @@
   </div>
 </section>
 
-<section class="section">
+<section class="section depoimentos-inicial">
   <div class="wrap">
     <div class="prose">
-      <h2>Clientes Satisfeitos em Santos</h2>
-      <p>Nossa dedicação a um atendimento humanizado resulta no reconhecimento de quem mais importa. Veja as <strong>avaliações reais</strong> deixadas por nossos clientes no <strong>perfil do Google</strong>:</p>
+      <h2>O Que Dizem os Clientes em Santos</h2>
+      <h3>Confira os depoimentos de quem já utilizou meus serviços!</h3>
+      <p class="depoimentos-intro">Baseado em mais de 125 avaliações de clientes no Google</p>
     </div>
     <div class="depoimentos">
       <article class="depoimento">
+        <picture><source type="image/webp" srcset="assets/img/comum/depoimento-mariana-santos-gonzaga-480w.webp 480w, assets/img/comum/depoimento-mariana-santos-gonzaga-800w.webp 800w, assets/img/comum/depoimento-mariana-santos-gonzaga.webp 1600w" sizes="(max-width: 480px) 480px, 800px"><img class="avatar" src="assets/img/comum/depoimento-mariana-santos-gonzaga.jpg" alt="Mariana S., do bairro do Gonzaga em Santos" width="64" height="64" loading="lazy" decoding="async"></picture>
         <p class="estrelas" aria-label="5 de 5 estrelas">★★★★★</p>
         <blockquote>“Excelente profissional. Identificou rapidamente o problema que fazia o disjuntor desarmar e resolveu tudo com muita organização.”</blockquote>
-        <cite>— Mariana S., Gonzaga</cite>
+        <cite>Mariana S.<span class="origem">Gonzaga, Santos – SP · Avaliação no Google</span></cite>
       </article>
       <article class="depoimento">
+        <picture><source type="image/webp" srcset="assets/img/comum/depoimento-carlos-ponta-da-praia-480w.webp 480w, assets/img/comum/depoimento-carlos-ponta-da-praia-800w.webp 800w, assets/img/comum/depoimento-carlos-ponta-da-praia.webp 1600w" sizes="(max-width: 480px) 480px, 800px"><img class="avatar" src="assets/img/comum/depoimento-carlos-ponta-da-praia.jpg" alt="Carlos R. do bairro da Ponta da Praia em Santos" width="64" height="64" loading="lazy" decoding="async"></picture>
         <p class="estrelas" aria-label="5 de 5 estrelas">★★★★★</p>
         <blockquote>“Fiz a conversão das tomadas do meu apartamento novo de 220v para 110v. Serviço limpo, dentro do prazo e muito técnico.”</blockquote>
-        <cite>— Carlos R., Ponta da Praia</cite>
+        <cite>Carlos R.<span class="origem">Ponta da Praia, Santos – SP · Avaliação no Google</span></cite>
       </article>
       <article class="depoimento">
+        <picture><source type="image/webp" srcset="assets/img/comum/depoimento-caroline-espindola-embare-480w.webp 480w, assets/img/comum/depoimento-caroline-espindola-embare-800w.webp 800w, assets/img/comum/depoimento-caroline-espindola-embare.webp 1600w" sizes="(max-width: 480px) 480px, 800px"><img class="avatar" src="assets/img/comum/depoimento-caroline-espindola-embare.jpg" alt="Caroline Espindola do bairro do Embaré em Santos" width="64" height="64" loading="lazy" decoding="async"></picture>
         <p class="estrelas" aria-label="5 de 5 estrelas">★★★★★</p>
         <blockquote>“Ótimo profissional, instalou meu ventilador de teto, recomendo!!!”</blockquote>
-        <cite>— Caroline Espindola, Embaré</cite>
+        <cite>Caroline Espindola<span class="origem">Embaré, Santos – SP · Avaliação no Google</span></cite>
       </article>
     </div>
   </div>
@@ -565,50 +600,50 @@
 <section class="section">
   <div class="prose">
     <h2>Perguntas Frequentes Sobre Eletricista em Santos</h2>
-    <div class="faq-item">
-      <p class="faq-pergunta">Vocês fazem instalação de ventilador de teto?</p>
+    <details class="faq-item" open>
+      <summary class="faq-pergunta">Vocês fazem instalação de ventilador de teto?</summary>
       <p class="faq-resposta">Sim. Realizamos instalação e substituição de ventiladores de teto, com verificação do ponto elétrico, fixação segura e testes de funcionamento.</p>
-    </div>
-    <div class="faq-item">
-      <p class="faq-pergunta">Quais bairros de Santos vocês atendem?</p>
+    </details>
+    <details class="faq-item">
+      <summary class="faq-pergunta">Quais bairros de Santos vocês atendem?</summary>
       <p class="faq-resposta">Atendemos Aparecida, Boqueirão, Embaré, Gonzaga, José Menino, Pompeia, Ponta da Praia, Marapé, Campo Grande, Vila Belmiro e Encruzilhada.</p>
-    </div>
-    <div class="faq-item">
-      <p class="faq-pergunta">Fazem conversão de 220 V para 110 V?</p>
+    </details>
+    <details class="faq-item">
+      <summary class="faq-pergunta">Fazem conversão de 220 V para 110 V?</summary>
       <p class="faq-resposta">Sim, quando a instalação permite. Antes do serviço, avaliamos fiação, circuitos e quadro de distribuição para confirmar a viabilidade e manter a segurança.</p>
-    </div>
-    <div class="faq-item">
-      <p class="faq-pergunta">Vocês fazem diagnóstico de disjuntor desarmando ou tomada sem energia?</p>
+    </details>
+    <details class="faq-item">
+      <summary class="faq-pergunta">Vocês fazem diagnóstico de disjuntor desarmando ou tomada sem energia?</summary>
       <p class="faq-resposta">Sim. Identificamos as possíveis causas, como sobrecarga, mau contato, aquecimento, falhas na fiação ou problemas no disjuntor, e indicamos a correção adequada.</p>
-    </div>
-    <div class="faq-item">
-      <p class="faq-pergunta">O orçamento é informado antes do serviço?</p>
+    </details>
+    <details class="faq-item">
+      <summary class="faq-pergunta">O orçamento é informado antes do serviço?</summary>
       <p class="faq-resposta">Sim. Após entender ou avaliar a necessidade, apresentamos o orçamento e explicamos as etapas do atendimento antes de iniciar o trabalho.</p>
-    </div>
-    <div class="faq-item">
-      <p class="faq-pergunta">Vocês cobram taxa de visita técnica para orçamento?</p>
+    </details>
+    <details class="faq-item">
+      <summary class="faq-pergunta">Vocês cobram taxa de visita técnica para orçamento?</summary>
       <p class="faq-resposta">Para serviços simples ou diagnósticos rápidos via foto/vídeo no WhatsApp, passamos uma estimativa gratuita. Caso seja necessária visita presencial com testes de instrumentação na rede elétrica, informamos o valor da visita previamente — e esse valor é abatido caso você aprove o serviço.</p>
-    </div>
-    <div class="faq-item">
-      <p class="faq-pergunta">Os serviços seguem normas de segurança?</p>
+    </details>
+    <details class="faq-item">
+      <summary class="faq-pergunta">Os serviços seguem normas de segurança?</summary>
       <p class="faq-resposta">Sim. Os serviços residenciais são executados conforme boas práticas e os requisitos aplicáveis da NBR 5410.</p>
-    </div>
-    <div class="faq-item">
-      <p class="faq-pergunta">Quais são as formas de pagamento aceitas? Vocês emitem Nota Fiscal?</p>
+    </details>
+    <details class="faq-item">
+      <summary class="faq-pergunta">Quais são as formas de pagamento aceitas? Vocês emitem Nota Fiscal?</summary>
       <p class="faq-resposta">Aceitamos Pix, dinheiro e cartões de crédito/débito (com opção de parcelamento). Emitimos Nota Fiscal de Serviço (NFS-e) e recibo de garantia para sua total segurança.</p>
-    </div>
-    <div class="faq-item">
-      <p class="faq-pergunta">Os serviços têm garantia?</p>
+    </details>
+    <details class="faq-item">
+      <summary class="faq-pergunta">Os serviços têm garantia?</summary>
       <p class="faq-resposta">Sim. Todos os serviços executados contam com garantia legal (3 meses) sobre a mão de obra realizada, assegurando o perfeito funcionamento da sua instalação.</p>
-    </div>
-    <div class="faq-item">
-      <p class="faq-pergunta">Preciso de autorização do condomínio para fazer um serviço elétrico no meu apartamento?</p>
+    </details>
+    <details class="faq-item">
+      <summary class="faq-pergunta">Preciso de autorização do condomínio para fazer um serviço elétrico no meu apartamento?</summary>
       <p class="faq-resposta">Depende do serviço. Para trabalhos dentro do apartamento, em geral basta seguir o regimento interno do condomínio — alguns pedem aviso prévio à portaria ou à administração. Intervenções em áreas comuns, na prumada ou no quadro geral do prédio precisam de autorização do síndico. Antes de agendar, confirmamos com você o que o seu condomínio exige, para o serviço não ser interrompido.</p>
-    </div>
-    <div class="faq-item">
-      <p class="faq-pergunta">Como o DR e o DPS protegem minha casa contra surtos elétricos no litoral?</p>
+    </details>
+    <details class="faq-item">
+      <summary class="faq-pergunta">Como o DR e o DPS protegem minha casa contra surtos elétricos no litoral?</summary>
       <p class="faq-resposta">O DR (Dispositivo Diferencial Residual) desarma o circuito ao detectar fuga de corrente, protegendo as pessoas contra choques elétricos. O DPS (Dispositivo de Proteção contra Surtos) desvia para o aterramento os picos de tensão causados por raios e oscilações da rede, protegendo os eletrodomésticos. Na Baixada Santista, a maresia acelera a oxidação das conexões e aumenta o risco de falhas — por isso, na inspeção, verificamos o quadro, o aterramento e o estado do DR e do DPS, conforme a NBR 5410.</p>
-    </div>
+    </details>
   </div>
 </section>
 
