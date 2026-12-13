@@ -381,6 +381,52 @@ ul.quadrado li::marker { color: var(--azul); }
 }
 .main-nav .submenu a:hover { background: var(--cinza-hover); }
 
+/* Hambúrguer no celular, só na index (modelo aprovado pelo Milton 2026-12-12):
+   barra azul, logotipo e itens atuais; no desktop nada muda. */
+.menu-hamburguer { display: none; }
+@media (max-width: 768px) {
+  .site-header--inicial .header-inner { flex-wrap: wrap; padding: 10px 16px; }
+  .site-header--inicial .menu-hamburguer {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 44px;
+    height: 44px;
+    margin-left: auto;
+    background: transparent;
+    border: 1px solid rgba(255, 255, 255, 0.55);
+    border-radius: 8px;
+    color: var(--branco);
+    font-size: 1.35rem;
+    line-height: 1;
+    cursor: pointer;
+  }
+  .site-header--inicial .main-nav { display: none; flex-basis: 100%; }
+  .site-header--inicial.menu-aberto .main-nav { display: block; }
+  .site-header--inicial .main-nav > ul {
+    flex-direction: column;
+    align-items: stretch;
+    gap: 2px;
+    padding: 8px 0 4px;
+  }
+  .site-header--inicial .main-nav > ul > li > a,
+  .site-header--inicial .main-nav .menu-pai {
+    display: block;
+    width: 100%;
+    text-align: left;
+    padding: 12px;
+    font-size: 1rem;
+  }
+  /* Submenu de Serviços dentro do painel, recuado (não flutua) */
+  .site-header--inicial .main-nav .submenu {
+    position: static;
+    min-width: 0;
+    margin: 2px 0 6px 12px;
+    box-shadow: none;
+  }
+  .site-header--inicial .main-nav .submenu a { padding: 10px 12px; }
+}
+
 /* --------------------------------------------------------------------- Hero */
 /* Hero azul (página de serviço): faixa sólida, tudo centralizado, sem foto */
 .hero {
@@ -458,6 +504,65 @@ ul.quadrado li::marker { color: var(--azul); }
   font-weight: 700;
   font-size: 0.9rem;
   margin: 0.3em 0 0;
+}
+
+/* Hero da página inicial (modelo site-es-res, decisão do Milton 2026-12-12):
+   foto dentro da faixa azul, duas colunas no desktop e empilhada no celular.
+   Escopo só na index (.hero--inicial); barra de navegação e menu intactos. */
+.hero--inicial { padding: 48px 24px 56px; }
+.hero-grade {
+  max-width: var(--coluna-larga);
+  margin: 0 auto;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 28px;
+}
+.hero-texto { text-align: center; }
+.hero--inicial h1 { font-size: 1.65rem; margin: 0 0 10px; }
+.hero-linha {
+  color: #ffd147;
+  font-weight: 700;
+  font-size: 0.95rem;
+  margin: 0 0 12px;
+}
+.hero--inicial .hero-subtitulo {
+  font-size: 0.95rem;
+  max-width: 620px;
+  margin: 0 auto 14px;
+}
+.hero-avaliacao {
+  display: inline-block;
+  background: rgba(255, 255, 255, 0.12);
+  border: 1px solid rgba(255, 255, 255, 0.22);
+  border-radius: 999px;
+  padding: 6px 14px;
+  font-size: 0.875rem;
+  margin: 0 0 16px;
+}
+.hero-avaliacao .estrelas { color: var(--amarelo-estrela); letter-spacing: 2px; }
+.hero--inicial .btn-whatsapp {
+  border-radius: 10px;
+  min-width: 0;
+  box-shadow: 0 6px 16px rgba(0, 0, 0, 0.25);
+}
+.hero-foto { margin: 0; }
+.hero-foto img {
+  display: block;
+  width: 100%;
+  max-width: 340px;
+  height: auto;
+  margin: 0 auto;
+  border-radius: 14px;
+  border: 3px solid rgba(255, 255, 255, 0.25);
+  box-shadow: 0 12px 28px rgba(0, 0, 0, 0.25);
+}
+@media (min-width: 768px) {
+  .hero-grade { flex-direction: row; justify-content: space-between; }
+  .hero-texto { text-align: left; flex: 1 1 55%; }
+  .hero--inicial h1 { font-size: 2.15rem; }
+  .hero--inicial .hero-subtitulo { margin-left: 0; }
+  .hero-foto { flex: 0 0 340px; }
 }
 
 /* Retrato circular do Milton abaixo do hero (página de serviço) */
@@ -612,6 +717,111 @@ tbody tr:nth-child(even) { background-color: var(--cinza-zebra); }
   font-style: normal;
   font-weight: 700;
   font-size: 0.95rem;
+}
+
+/* Depoimentos da index iguais aos do Gonzaga (decisão do Milton 2026-12-12):
+   cards compactos com avatar 64px; escopo só na index. */
+.depoimentos-inicial .depoimentos-intro { text-align: center; }
+.depoimentos-inicial .depoimentos .depoimento {
+  background: var(--branco);
+  border: 1px solid var(--borda-clara);
+  border-radius: var(--raio);
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.06);
+  padding: 24px 20px;
+}
+.depoimentos-inicial .depoimento .avatar {
+  width: 64px;
+  height: 64px;
+  border-radius: 50%;
+  object-fit: cover;
+  margin: 0 auto 12px;
+}
+.depoimentos-inicial .depoimento .estrelas { margin: 0 0 10px; }
+.depoimentos-inicial .depoimento cite { display: block; margin-top: 12px; }
+.depoimentos-inicial .depoimento .origem {
+  display: block;
+  margin-top: 2px;
+  font-size: 0.9rem;
+  font-weight: 400;
+  color: var(--texto-suave);
+}
+
+/* Seções do piloto site-es-res na index (decisão do Milton 2026-12-12):
+   faixa azul-marinho + serviços em itens horizontais (foto à esquerda,
+   texto à direita no desktop; empilhados no celular), no padrão visual
+   do site-es-res. Escopo só na index (.faixa-res). */
+.section.faixa-res { padding: 36px 0; }
+.faixa-res--azul { background-color: var(--azul-hero); color: var(--branco); }
+.faixa-res--branca { background-color: var(--branco); color: var(--tinta); }
+.faixa-res h2 { text-align: left; margin-bottom: 14px; }
+.faixa-res--azul h2 { color: var(--branco); }
+.faixa-res--branca h2 { color: var(--azul-hero); }
+.faixa-res p { margin: 0 0 12px; }
+.faixa-res p:last-child { margin-bottom: 0; }
+.faixa-res--azul :focus-visible { outline-color: var(--branco); }
+.bairros-res {
+  background-color: rgba(255, 255, 255, 0.08);
+  border: 1px solid rgba(255, 255, 255, 0.16);
+  border-radius: 10px;
+  padding: 12px 14px;
+  font-size: 0.92rem;
+}
+.item-servico-res {
+  border: 1px solid #e2e8f0;
+  border-radius: var(--raio);
+  padding: 16px;
+  margin-top: 16px;
+  background-color: #fafbfd;
+  text-align: left;
+}
+.item-servico-res figure { margin: 0 0 14px; }
+.item-servico-res img {
+  width: 100%;
+  max-width: 460px;
+  height: 220px;
+  object-fit: cover;
+  border-radius: 8px;
+}
+.item-servico-res figcaption {
+  font-size: 0.84rem;
+  color: #475569;
+  margin-top: 6px;
+}
+.item-servico-res h3 { text-align: left; color: var(--azul-hero); margin-bottom: 8px; }
+.item-servico-res ul { margin: 8px 0 14px; padding-left: 20px; }
+.item-servico-res li { margin-bottom: 8px; }
+.faixa-res--branca a { color: #1d4ed8; font-weight: 700; }
+@media (min-width: 768px) {
+  .section.faixa-res { padding: 48px 0; }
+  .item-servico-res { display: flex; gap: 20px; align-items: flex-start; padding: 20px; }
+  .item-servico-res figure { flex: 0 0 320px; margin: 0; }
+  .item-servico-corpo { flex: 1 1 auto; min-width: 0; }
+}
+@media (max-width: 480px) {
+  .section.faixa-res { padding: 28px 0; }
+}
+
+/* Seções azuis da index (decisão do Milton 2026-12-12): fundo no azul
+   padrão da página (--azul-hero, o mesmo da hero e da faixa do piloto)
+   em "Atendimento com Segurança e Transparência" e "Quem Será o
+   Responsável Técnico pelo Atendimento?"; texto branco, respiro interno
+   como o das faixas do piloto e margem inferior no ritmo das seções.
+   Escopo só na index (.secao-azul-inicial). */
+.section.secao-azul-inicial {
+  background-color: var(--azul-hero);
+  color: var(--branco);
+  padding: 36px 0;
+  margin-bottom: var(--espaco-secao);
+}
+.secao-azul-inicial h2 { color: var(--branco); }
+.secao-azul-inicial ul.quadrado li::marker { color: var(--amarelo-estrela); }
+.secao-azul-inicial a { color: #ffd147; }
+.secao-azul-inicial :focus-visible { outline-color: var(--branco); }
+@media (min-width: 768px) {
+  .section.secao-azul-inicial { padding: 48px 0; }
+}
+@media (max-width: 480px) {
+  .section.secao-azul-inicial { padding: 28px 0; }
 }
 
 /* Cards de imagem (página quadro-disjuntores-dr-dps, 2026-12-11):
