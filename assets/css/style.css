@@ -381,12 +381,12 @@ ul.quadrado li::marker { color: var(--azul); }
 }
 .main-nav .submenu a:hover { background: var(--cinza-hover); }
 
-/* Hambúrguer no celular, só na index (modelo aprovado pelo Milton 2026-12-12):
-   barra azul, logotipo e itens atuais; no desktop nada muda. */
+/* Hambúrguer no celular em todas as páginas (modelo da index aprovado
+   pelo Milton em 2026-12-12; replicado nas internas em 2026-12-17). */
 .menu-hamburguer { display: none; }
 @media (max-width: 768px) {
-  .site-header--inicial .header-inner { flex-wrap: wrap; padding: 10px 16px; }
-  .site-header--inicial .menu-hamburguer {
+  .site-header .header-inner { flex-wrap: wrap; padding: 10px 16px; }
+  .site-header .menu-hamburguer {
     display: inline-flex;
     align-items: center;
     justify-content: center;
@@ -401,16 +401,16 @@ ul.quadrado li::marker { color: var(--azul); }
     line-height: 1;
     cursor: pointer;
   }
-  .site-header--inicial .main-nav { display: none; flex-basis: 100%; }
-  .site-header--inicial.menu-aberto .main-nav { display: block; }
-  .site-header--inicial .main-nav > ul {
+  .site-header .main-nav { display: none; flex-basis: 100%; }
+  .site-header.menu-aberto .main-nav { display: block; }
+  .site-header .main-nav > ul {
     flex-direction: column;
     align-items: stretch;
     gap: 2px;
     padding: 8px 0 4px;
   }
-  .site-header--inicial .main-nav > ul > li > a,
-  .site-header--inicial .main-nav .menu-pai {
+  .site-header .main-nav > ul > li > a,
+  .site-header .main-nav .menu-pai {
     display: block;
     width: 100%;
     text-align: left;
@@ -418,13 +418,13 @@ ul.quadrado li::marker { color: var(--azul); }
     font-size: 1rem;
   }
   /* Submenu de Serviços dentro do painel, recuado (não flutua) */
-  .site-header--inicial .main-nav .submenu {
+  .site-header .main-nav .submenu {
     position: static;
     min-width: 0;
     margin: 2px 0 6px 12px;
     box-shadow: none;
   }
-  .site-header--inicial .main-nav .submenu a { padding: 10px 12px; }
+  .site-header .main-nav .submenu a { padding: 10px 12px; }
 }
 
 /* --------------------------------------------------------------------- Hero */
@@ -759,6 +759,12 @@ tbody tr:nth-child(even) { background-color: var(--cinza-zebra); }
 .faixa-res p { margin: 0 0 12px; }
 .faixa-res p:last-child { margin-bottom: 0; }
 .faixa-res--azul :focus-visible { outline-color: var(--branco); }
+.bairros-res a {
+  color: #ffd147;
+  text-decoration: underline;
+  text-underline-offset: 2px;
+}
+
 .bairros-res {
   background-color: rgba(255, 255, 255, 0.08);
   border: 1px solid rgba(255, 255, 255, 0.16);
@@ -1010,6 +1016,7 @@ details.faq-item[open] summary.faq-pergunta::after { content: "–"; }
 .faixa-escura h2 { color: var(--branco); text-align: center; }
 .faixa-escura .prose { text-align: left; }
 .faixa-escura ul.quadrado li::marker { color: var(--amarelo-estrela); }
+.faixa-escura .prose a { color: var(--branco); text-decoration: underline; text-underline-offset: 2px; }
 
 /* Cartão do widget de WhatsApp dentro da faixa escura */
 .widget-whatsapp {
@@ -1308,7 +1315,7 @@ details.faq-item[open] summary.faq-pergunta::after { content: "–"; }
   .secao-categoria { scroll-margin-top: 130px; }
 }
 
-/* Marca do cabeçalho — imagem banner-1 (troca do menu 2026-12-06) */
+/* Marca do cabeçalho — logo transparente (troca do menu 2026-12-06) */
 .brand img { display: block; height: 44px; width: auto; }
 
 /* Vídeos do YouTube — padrão responsivo 16:9 (CR-1 / K-8, 2026-12-08) */
@@ -1339,3 +1346,64 @@ details.faq-item[open] summary.faq-pergunta::after { content: "–"; }
   aspect-ratio: 16 / 9;
   border: 0;
 }
+
+/* ===== Regras movidas dos blocos <style> inline (2026-12-17) ===== */
+/* Páginas de bairro (antes repetido nas 11; escopo body.page-bairro) */
+body.page-bairro .btn-whatsapp { display: inline-flex; align-items: center; justify-content: center; gap: 10px; max-width: 100%; box-sizing: border-box; }
+body.page-bairro .btn-whatsapp svg { flex: 0 0 auto; }
+body.page-bairro .cta-intermediario { margin: 40px 0 0; }
+body.page-bairro .grade-clicavel { align-items: stretch; }
+body.page-bairro .card-servico--clicavel { transition: transform 0.18s ease, box-shadow 0.18s ease; }
+body.page-bairro .card-servico--clicavel:hover, body.page-bairro .card-servico--clicavel:focus-within { transform: translateY(-4px); box-shadow: 0 10px 24px rgba(0, 0, 0, 0.14); }
+body.page-bairro .card-servico .ver-detalhes { margin-top: auto; padding: 4px 16px 16px; font-weight: 700; color: var(--azul); }
+body.page-bairro .depoimentos-intro { text-align: center; }
+body.page-bairro .depoimentos .depoimento { background: var(--branco); border: 1px solid var(--borda-clara); border-radius: var(--raio); box-shadow: 0 2px 8px rgba(0, 0, 0, 0.06); padding: 24px 20px; }
+body.page-bairro .depoimento .avatar { width: 64px; height: 64px; border-radius: 50%; object-fit: cover; margin: 0 auto 12px; }
+body.page-bairro .depoimento .estrelas { margin: 0 0 10px; }
+body.page-bairro .depoimento cite { display: block; margin-top: 12px; }
+body.page-bairro .depoimento .origem { display: block; margin-top: 2px; font-size: 0.9rem; font-weight: 400; color: var(--texto-suave); }
+body.page-bairro .faixa-escura { background-color: #1a4284; }
+body.page-bairro .faixa-escura .prose { max-width: var(--coluna-larga); }
+body.page-bairro ul.quadro-passos.passos-horizontais { display: grid; grid-template-columns: repeat(4, 1fr); gap: 28px; margin: 0; }
+body.page-bairro ul.quadro-passos.passos-horizontais li { padding-left: 0; padding-top: 48px; margin-bottom: 0; }
+body.page-bairro ul.quadro-passos.passos-horizontais li::before { background: var(--amarelo-estrela); color: var(--azul); }
+body.page-bairro ul.quadro-passos.passos-horizontais li:not(:last-child)::after { content: "→"; position: absolute; right: -24px; top: 4px; color: rgba(255, 255, 255, 0.65); font-size: 1.2rem; }
+@media (max-width: 900px) {
+  body.page-bairro ul.quadro-passos.passos-horizontais { grid-template-columns: repeat(2, 1fr); }
+  body.page-bairro ul.quadro-passos.passos-horizontais li:not(:last-child)::after { display: none; }
+}
+@media (max-width: 560px) {
+  body.page-bairro ul.quadro-passos.passos-horizontais { grid-template-columns: 1fr; }
+}
+@media (prefers-reduced-motion: reduce) {
+  body.page-bairro .card-servico--clicavel { transition: none; }
+  body.page-bairro .card-servico--clicavel:hover, body.page-bairro .card-servico--clicavel:focus-within { transform: none; }
+}
+/* Ponta da Praia: grade de serviços em 3 colunas (escopo próprio) */
+body.page-ponta-da-praia .grade-clicavel { grid-template-columns: repeat(3, 1fr); }
+@media (max-width: 900px) {
+  body.page-ponta-da-praia .grade-clicavel { grid-template-columns: repeat(2, 1fr); }
+}
+@media (max-width: 560px) {
+  body.page-ponta-da-praia .grade-clicavel { grid-template-columns: 1fr; }
+}
+/* Legendas alinhadas com a imagem de 400px (eletricista, troca-voltagem,
+   instalador-ventilador; escopo body.page-legenda-400) */
+body.page-legenda-400 .servico:not(.card-servico) figcaption { width: 400px; max-width: 100%; margin: 8px auto 0; text-align: left; }
+/* Eletricista: bloco "Atendemos..." na largura da tabela; grade de bairros */
+.prose.largura-tabela { max-width: none; padding: 0; }
+.grade-bairros { grid-template-columns: repeat(2, 1fr); }
+@media (max-width: 768px) { .grade-bairros { grid-template-columns: 1fr; } }
+/* Especialidades em 3 colunas (eletricista e quadro; 5 cards, sem órfão) */
+body.page-especialidades-3col .quadro-especialidades { grid-template-columns: repeat(3, 1fr); }
+@media (max-width: 1024px) {
+  body.page-especialidades-3col .quadro-especialidades { grid-template-columns: repeat(2, 1fr); }
+}
+@media (max-width: 768px) {
+  body.page-especialidades-3col .quadro-especialidades { grid-template-columns: 1fr; }
+}
+/* Contatos: botão "Ver no Google Maps" */
+.btn-maps { background-color: var(--azul); color: var(--branco); border-radius: 4px; }
+.btn-maps:hover { background-color: var(--azul-hero); color: var(--branco); }
+/* Troca de resistência: respiro entre a tabela técnica e o botão */
+.cta-apos-tabela { margin-top: 32px; }

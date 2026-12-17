@@ -40,10 +40,10 @@
   });
 })();
 
-/* Hambúrguer no celular (só nas páginas com .menu-hamburguer, hoje a index):
+/* Hambúrguer no celular (todas as páginas, desde 2026-12-17):
    abre/fecha o painel do menu; fecha ao tocar fora, no Escape ou num link. */
 (function () {
-  var cabecalho = document.querySelector('.site-header--inicial');
+  var cabecalho = document.querySelector('.site-header');
   if (!cabecalho) return;
   var botao = cabecalho.querySelector('.menu-hamburguer');
   if (!botao) return;
@@ -72,3 +72,13 @@
     if (e.key === 'Escape') fechar();
   });
 })();
+
+/* GA4: clique no WhatsApp como evento-chave (clique_whatsapp, 2026-12-17) */
+document.addEventListener('click', function (e) {
+  var link = e.target.closest('a[href*="wa.me"]');
+  if (!link || typeof gtag !== 'function') return;
+  gtag('event', 'clique_whatsapp', {
+    pagina: window.location.pathname,
+    texto_link: (link.textContent || '').trim().slice(0, 60)
+  });
+});
