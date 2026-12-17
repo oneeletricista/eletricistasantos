@@ -57,7 +57,7 @@
         "telephone": "+55-13-99174-6134",
         "email": "contato@eletricistasantos.com",
         "image": "https://www.eletricistasantos.com/assets/img/comum/milton-ramos-retrato.jpg",
-        "logo": "https://www.eletricistasantos.com/assets/img/inicio/banner-1.png",
+        "logo": "https://www.eletricistasantos.com/assets/img/inicio/logo-eletricista-transparente.png",
         "address": {
           "@type": "PostalAddress",
           "streetAddress": "Av. Mal. Floriano Peixoto, 99 - Gonzaga",
@@ -338,30 +338,22 @@
   ]
 }
 </script>
-<style>
-/* Legendas alinhadas com a imagem (400px centralizada) — ajuste local; style.css intacto. */
-.servico:not(.card-servico) figcaption { width: 400px; max-width: 100%; margin: 8px auto 0; text-align: left; }
-
-/* Bloco "Atendemos..." com a mesma largura da tabela comparativa (largura total do .wrap). */
-.prose.largura-tabela { max-width: none; padding: 0; }
-/* Especialidades em 3 colunas (5 cards: 3+2, sem orfao), como na pagina do quadro. */
-.quadro-especialidades { grid-template-columns: repeat(3, 1fr); }
-@media (max-width: 1024px) {
-  .quadro-especialidades { grid-template-columns: repeat(2, 1fr); }
-}
-@media (max-width: 768px) {
-  .quadro-especialidades { grid-template-columns: 1fr; }
-}
-.grade-bairros { grid-template-columns: repeat(2, 1fr); }
-@media (max-width: 768px) { .grade-bairros { grid-template-columns: 1fr; } }
-</style>
+<!-- Google tag (gtag.js) -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-C5EW249XRJ"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+  gtag('config', 'G-C5EW249XRJ');
+</script>
 </head>
-<body class="page-servico">
+<body class="page-servico page-legenda-400 page-especialidades-3col">
 <a class="skip-link" href="#conteudo">Pular para o conteúdo principal</a>
 <header class="site-header">
   <div class="header-inner">
     <a class="brand" href="../index.html"><picture><source type="image/webp" srcset="../assets/img/inicio/logo-eletricista-transparente.webp"><img src="../assets/img/inicio/logo-eletricista-transparente.png" alt="Eletricista em Santos" width="440" height="88" decoding="async"></picture></a>
-    <nav class="main-nav" aria-label="Navegação principal">
+    <button type="button" class="menu-hamburguer" aria-controls="navegacao-principal" aria-expanded="false" aria-label="Abrir menu de navegação">☰</button>
+    <nav class="main-nav" id="navegacao-principal" aria-label="Navegação principal">
       <ul>
         <li class="has-submenu">
           <button type="button" class="menu-pai" aria-haspopup="true" aria-expanded="false">Serviços</button>
@@ -378,6 +370,7 @@
       </ul>
     </nav>
   </div>
+  <noscript><style>@media (max-width: 768px) { .site-header .main-nav { display: block; } .site-header .menu-hamburguer { display: none; } }</style></noscript>
 </header>
 <main id="conteudo">
 
@@ -628,6 +621,7 @@
     <p>Precisa de um <strong>eletricista perto de você</strong> neste momento, no Gonzaga, Boqueirão, Embaré ou Marapé? O atendimento é direto com o <strong>técnico Milton Ramos</strong>, sem intermediários: quem responde no WhatsApp é quem executa o serviço.</p>
     <p>Problemas elétricos, <strong>disjuntores desarmando ou pane na instalação elétrica</strong>?</p>
     <p>Conte com o <strong>técnico Milton Ramos</strong>!</p>
+    <p>Veja também a página principal do <a href="../index.html">eletricista em Santos</a>, com todos os serviços residenciais e a tabela de preços de referência.</p>
     <p><a target="_blank" class="btn btn-whatsapp" href="https://wa.me/5513991746134?text=Ol%C3%A1!%20Encontrei%20seu%20site%20no%20Google%20e%20gostaria%20de%20um%20or%C3%A7amento" rel="noopener">Falar no WhatsApp</a></p>
   </div>
 </section>

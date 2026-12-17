@@ -14,41 +14,6 @@
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:image" content="https://www.eletricistasantos.com/assets/img/comum/milton-ramos-retrato.jpg">
 <link rel="stylesheet" href="../assets/css/style.css">
-<style>
-/* Ajustes locais da página do Marapé (2026-12-11): CTAs com ícone,
-   cards clicáveis com hover, depoimentos compactos, faixa no azul do
-   hero e passos horizontais. Só esta página; style.css intocado. */
-.btn-whatsapp { display: inline-flex; align-items: center; justify-content: center; gap: 10px; max-width: 100%; box-sizing: border-box; }
-.btn-whatsapp svg { flex: 0 0 auto; }
-.cta-intermediario { margin: 40px 0 0; }
-.grade-clicavel { align-items: stretch; }
-.card-servico--clicavel { transition: transform 0.18s ease, box-shadow 0.18s ease; }
-.card-servico--clicavel:hover, .card-servico--clicavel:focus-within { transform: translateY(-4px); box-shadow: 0 10px 24px rgba(0, 0, 0, 0.14); }
-.card-servico .ver-detalhes { margin-top: auto; padding: 4px 16px 16px; font-weight: 700; color: var(--azul); }
-.depoimentos-intro { text-align: center; }
-.depoimentos .depoimento { background: var(--branco); border: 1px solid var(--borda-clara); border-radius: var(--raio); box-shadow: 0 2px 8px rgba(0, 0, 0, 0.06); padding: 24px 20px; }
-.depoimento .avatar { width: 64px; height: 64px; border-radius: 50%; object-fit: cover; margin: 0 auto 12px; }
-.depoimento .estrelas { margin: 0 0 10px; }
-.depoimento cite { display: block; margin-top: 12px; }
-.depoimento .origem { display: block; margin-top: 2px; font-size: 0.9rem; font-weight: 400; color: var(--texto-suave); }
-.faixa-escura { background-color: #1a4284; }
-.faixa-escura .prose { max-width: var(--coluna-larga); }
-ul.quadro-passos.passos-horizontais { display: grid; grid-template-columns: repeat(4, 1fr); gap: 28px; margin: 0; }
-ul.quadro-passos.passos-horizontais li { padding-left: 0; padding-top: 48px; margin-bottom: 0; }
-ul.quadro-passos.passos-horizontais li::before { background: var(--amarelo-estrela); color: var(--azul); }
-ul.quadro-passos.passos-horizontais li:not(:last-child)::after { content: "→"; position: absolute; right: -24px; top: 4px; color: rgba(255, 255, 255, 0.65); font-size: 1.2rem; }
-@media (max-width: 900px) {
-  ul.quadro-passos.passos-horizontais { grid-template-columns: repeat(2, 1fr); }
-  ul.quadro-passos.passos-horizontais li:not(:last-child)::after { display: none; }
-}
-@media (max-width: 560px) {
-  ul.quadro-passos.passos-horizontais { grid-template-columns: 1fr; }
-}
-@media (prefers-reduced-motion: reduce) {
-  .card-servico--clicavel { transition: none; }
-  .card-servico--clicavel:hover, .card-servico--clicavel:focus-within { transform: none; }
-}
-</style>
 <script type="application/ld+json">
 {
   "@context": "https://schema.org",
@@ -98,7 +63,7 @@ ul.quadro-passos.passos-horizontais li:not(:last-child)::after { content: "→";
         "telephone": "+55-13-99174-6134",
         "email": "contato@eletricistasantos.com",
         "image": "https://www.eletricistasantos.com/assets/img/comum/milton-ramos-retrato.jpg",
-        "logo": "https://www.eletricistasantos.com/assets/img/inicio/banner-1.png",
+        "logo": "https://www.eletricistasantos.com/assets/img/inicio/logo-eletricista-transparente.png",
         "address": {
           "@type": "PostalAddress",
           "streetAddress": "Av. Mal. Floriano Peixoto, 99 - Gonzaga",
@@ -379,13 +344,22 @@ ul.quadro-passos.passos-horizontais li:not(:last-child)::after { content: "→";
   ]
 }
 </script>
+<!-- Google tag (gtag.js) -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-C5EW249XRJ"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+  gtag('config', 'G-C5EW249XRJ');
+</script>
 </head>
-<body class="page-servico">
+<body class="page-servico page-bairro">
 <a class="skip-link" href="#conteudo">Pular para o conteúdo principal</a>
 <header class="site-header">
   <div class="header-inner">
     <a class="brand" href="../index.html"><picture><source type="image/webp" srcset="../assets/img/inicio/logo-eletricista-transparente.webp"><img src="../assets/img/inicio/logo-eletricista-transparente.png" alt="Eletricista em Santos" width="440" height="88" decoding="async"></picture></a>
-    <nav class="main-nav" aria-label="Navegação principal">
+    <button type="button" class="menu-hamburguer" aria-controls="navegacao-principal" aria-expanded="false" aria-label="Abrir menu de navegação">☰</button>
+    <nav class="main-nav" id="navegacao-principal" aria-label="Navegação principal">
       <ul>
         <li class="has-submenu">
           <button type="button" class="menu-pai" aria-haspopup="true" aria-expanded="false">Serviços</button>
@@ -402,6 +376,7 @@ ul.quadro-passos.passos-horizontais li:not(:last-child)::after { content: "→";
       </ul>
     </nav>
   </div>
+  <noscript><style>@media (max-width: 768px) { .site-header .main-nav { display: block; } .site-header .menu-hamburguer { display: none; } }</style></noscript>
 </header>
 <main id="conteudo">
 
