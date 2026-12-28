@@ -1009,7 +1009,7 @@ details.faq-item[open] summary.faq-pergunta::after { content: "–"; }
 
 /* ------------------------------------------- Faixa escura "Como Contratar" */
 .faixa-escura {
-  background-color: var(--azul-faixa);
+  background-color: var(--azul-hero);
   color: var(--branco);
   padding: var(--espaco-secao) 0;
 }
@@ -1407,3 +1407,20 @@ body.page-especialidades-3col .quadro-especialidades { grid-template-columns: re
 .btn-maps:hover { background-color: var(--azul-hero); color: var(--branco); }
 /* Troca de resistência: respiro entre a tabela técnica e o botão */
 .cta-apos-tabela { margin-top: 32px; }
+
+/* Prévia pacotes (2026-12-27) */
+.main-nav .submenu-grupo{font-size:.78rem;font-weight:700;text-transform:uppercase;letter-spacing:.04em;color:var(--texto-suave,#555);padding:10px 12px 4px}
+.main-nav .submenu-grupo--destaque{color:var(--azul-hero);border-top:2px solid var(--amarelo-logo);margin-top:6px}
+.secao-pacotes{background:#eef4fb;border-top:4px solid var(--amarelo-logo);border-bottom:4px solid var(--amarelo-logo)}
+.secao-pacotes h2{color:var(--azul-hero);margin-bottom:28px}
+.secao-pacotes .grade-pacotes{margin-top:32px}
+.card-pacote h3{text-align:center}
+.grade-pacotes{display:grid;grid-template-columns:repeat(2,1fr);gap:24px;margin-top:24px}
+.card-pacote{background:var(--branco);border:1px solid #cfdff2;border-top:4px solid var(--azul-hero);border-radius:12px;padding:22px;display:flex;flex-direction:column}
+.card-pacote h3{color:var(--azul-hero);margin-bottom:2px}
+.card-pacote-sub{text-align:center;font-weight:700;color:var(--texto-suave,#555);margin-bottom:10px}
+.card-pacote-preco{margin-top:auto;padding-top:10px}
+.linha-completos td{background:var(--azul-hero);color:var(--branco)}
+@media(max-width:768px){.grade-pacotes{grid-template-columns:1fr}}
+
+.grade-2col .card-servico figure img{aspect-ratio:1/1;object-fit:cover;width:100%}
