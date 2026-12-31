@@ -151,6 +151,7 @@
     function formatar(n) { return n.toLocaleString('pt-BR'); }
     formulario.addEventListener('submit', function (e) {
       e.preventDefault();
+      if (typeof gtag === 'function') gtag('event', 'uso_calculadora', { calculadora: 'transformador_w_va', pagina: window.location.pathname });
       var watts = parseFloat(document.getElementById('potencia-watts').value);
       var fp = parseFloat(document.getElementById('fator-potencia').value);
       if (!watts || watts <= 0 || !fp || fp <= 0) {
