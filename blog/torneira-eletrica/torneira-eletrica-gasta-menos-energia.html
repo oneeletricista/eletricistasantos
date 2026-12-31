@@ -262,6 +262,7 @@
     function formatar(n, casas) { return n.toLocaleString('pt-BR', { minimumFractionDigits: casas, maximumFractionDigits: casas }); }
     formulario.addEventListener('submit', function (e) {
       e.preventDefault();
+      if (typeof gtag === 'function') gtag('event', 'uso_calculadora', { calculadora: 'consumo_torneira', pagina: window.location.pathname });
       var watts = parseFloat(document.getElementById('potencia-watts').value);
       var minutos = parseFloat(document.getElementById('minutos-dia').value);
       var tarifa = parseFloat(document.getElementById('tarifa-kwh').value);
