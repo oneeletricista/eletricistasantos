@@ -1315,6 +1315,13 @@ details.faq-item[open] summary.faq-pergunta::after { content: "–"; }
   .secao-categoria { scroll-margin-top: 130px; }
 }
 
+/* Ferramentas gratuitas (blog): os 3 cards de calculadoras lado a lado
+   também no desktop menor (769–1024px), onde a grade geral cai para
+   2 colunas; no mobile (<=768px) segue empilhado como as demais seções */
+@media (min-width: 769px) {
+  #ferramentas-gratuitas .grade-artigos { grid-template-columns: repeat(3, 1fr); }
+}
+
 /* Marca do cabeçalho — logo transparente (troca do menu 2026-12-06) */
 .brand img { display: block; height: 44px; width: auto; }
 
