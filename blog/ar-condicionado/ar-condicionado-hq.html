@@ -264,6 +264,7 @@
     function formatar(n) { return n.toLocaleString('pt-BR'); }
     formulario.addEventListener('submit', function (e) {
       e.preventDefault();
+      if (typeof gtag === 'function') gtag('event', 'uso_calculadora', { calculadora: 'btus_ar_condicionado', pagina: window.location.pathname });
       var area = parseFloat(document.getElementById('area-m2').value);
       var pessoas = parseFloat(document.getElementById('numero-pessoas').value);
       var solar = document.getElementById('incidencia-solar').value === 'sim';
