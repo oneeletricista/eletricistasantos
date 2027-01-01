@@ -1421,6 +1421,10 @@ body.page-especialidades-3col .quadro-especialidades { grid-template-columns: re
 .secao-pacotes{background:#eef4fb;border-top:4px solid var(--amarelo-logo);border-bottom:4px solid var(--amarelo-logo)}
 .secao-pacotes h2{color:var(--azul-hero);margin-bottom:28px}
 .secao-pacotes .grade-pacotes{margin-top:32px}
+/* Respiro superior dos pacotes (2027-01-01): vence .section + .section{padding-top:0}, que colava o título na borda */
+.section.secao-pacotes{padding-top:36px}
+@media(min-width:768px){.section.secao-pacotes{padding-top:48px}}
+@media(max-width:480px){.section.secao-pacotes{padding-top:28px}}
 .card-pacote h3{text-align:center}
 .grade-pacotes{display:grid;grid-template-columns:repeat(2,1fr);gap:24px;margin-top:24px}
 .card-pacote{background:var(--branco);border:1px solid #cfdff2;border-top:4px solid var(--azul-hero);border-radius:12px;padding:22px;display:flex;flex-direction:column}
